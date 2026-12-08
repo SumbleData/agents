@@ -8,6 +8,11 @@
   },
   "plugins": [
     {
+      "name": "sumble-account-brief",
+      "source": "./skills/sumble-account-brief",
+      "description": "Build a Sumble × {your company} account brief: one shareable HTML page with four tabs, built for whoever runs it. Reads the runner's company and ICP from their Sumble company profile, pulls their account list from Sumble, and scores every account with slider levers set from that ICP (ICP fit) and the Sumble score (timing). Deep-dives the top 10 accounts with why anything, why now and why {company}, active initiatives and owners, financials, the teams to reach tied to each initiative, an org chart and contacts. Adds upcoming events where list accounts sponsor or speak, and an inbound tab that enriches an email into person, account, score, initiatives and who to reach. Every fact links back to its page on sumble.com. Use for 'build my account brief', 'Sumble brief for my accounts', 'score my list and deep dive the top 10', or 'refresh my brief'."
+    },
+    {
       "name": "sumble-account-research",
       "source": "./skills/sumble-account-research",
       "description": "Research and prospect accounts using Sumble's MCP and other context auto-pulled from live connectors. Opens with a single question, fired before any tool call: deep dive on a specific account, or help me prioritize across my accounts (plus the account name for a deep dive). Output defaults to an account plan rendered as an interactive HTML brief. However, other outputs are also possible: outreach sequences, a deck for a meeting, call prep when the invocation asks for them."

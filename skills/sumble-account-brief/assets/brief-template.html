@@ -1,0 +1,897 @@
+<title>Sumble Account Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: white page, header + 4-tile launcher (like a chart gallery); each tile opens a full-width tab. Light mode only, per Sumble brand. */
+:root{
+  color-scheme:light;
+  --g50:#f0fdf4;--g100:#dcfce7;--g200:#bbf7d0;--g300:#86efac;--g400:#4ade80;--g500:#22c55e;--g600:#16a34a;--g700:#15803d;--g800:#166534;--g900:#14532d;--g950:#052e16;
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;--s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;--s900:#0f172a;
+  --white:#ffffff;--amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;
+  --display:"NextPoster",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"NextBook",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--white);color:var(--s900);font-family:var(--body);font-size:14.3px;line-height:21px;font-weight:400}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;color:var(--s800);margin:0;text-wrap:balance}
+h1{font-size:28px;line-height:32px}
+h2{font-size:20px;line-height:24px}
+h3{font-size:16px;line-height:22px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--g600);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.muted{color:var(--s500)}
+.small{font-size:12px;line-height:18px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{border-bottom:2px solid var(--s100)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:22px;line-height:28px;color:var(--s800)}
+.brand img{width:34px;height:auto}
+.brand .x{color:var(--s400);font-size:18px}
+.brand .cust{font-weight:500}
+.top .meta{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 9px;font-size:12px;line-height:20px;white-space:nowrap;border:1px solid var(--s200);color:var(--s600);background:var(--white)}
+.chip.ex{border-color:var(--amber-bg);background:var(--amber-bg);color:var(--amber)}
+
+/* tabs */
+.tabs{border-bottom:1px solid var(--s100);position:sticky;top:env(safe-area-inset-top,0px);background:var(--white);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--white)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;padding:12px 12px 10px;color:var(--s500);border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+.tab:hover{color:var(--s800)}
+.tab[aria-selected="true"]{color:var(--g700);border-bottom-color:var(--g600)}
+
+main{padding-block:28px 64px}
+.view{display:flex;flex-direction:column;gap:24px}
+.lede{max-width:68ch;color:var(--s600)}
+
+/* landing tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile{display:flex;flex-direction:column;gap:14px;text-align:left;background:var(--white);border:1px solid var(--s200);border-radius:6px;padding:20px;min-height:320px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--g500);transform:translateY(-2px)}
+.tile h2{font-size:18px}
+.tile p{color:var(--s600);font-size:13.4px;line-height:20px}
+.tile svg{width:100%;height:auto;margin-top:auto;max-width:100%}
+.tile .go{color:var(--g700);font-weight:500;font-size:13px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+
+/* shared blocks */
+.panel{border:1px solid var(--s100);border-radius:6px;background:var(--white)}
+.panel-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--s100)}
+.panel-b{padding:16px}
+.btn{border:1px solid var(--s300);background:var(--white);border-radius:6px;padding:5px 12px;font-weight:500;color:var(--s700)}
+.btn:hover{border-color:var(--s400)}
+.btn.primary{background:var(--g600);border-color:var(--g600);color:var(--white)}
+.btn.primary:hover{background:var(--g700)}
+.btn.sm{padding:2px 9px;font-size:12.5px}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--s100);vertical-align:top}
+th{font-weight:500;color:var(--s500);font-size:12.5px;white-space:nowrap;background:var(--white)}
+tbody tr:hover{background:var(--s50)}
+td.r,th.r{text-align:right}
+.tier{display:inline-block;min-width:26px;text-align:center;border-radius:4px;font-weight:600;font-size:12px;line-height:20px;padding:0 6px}
+.tier.A{background:var(--g600);color:var(--white)}
+.tier.B{background:var(--g100);color:var(--g800)}
+.tier.C{background:var(--s100);color:var(--s600)}
+.tag{display:inline-block;border:1px solid var(--s200);border-radius:4px;padding:0 6px;font-size:12px;line-height:19px;color:var(--s600);margin:1px 2px 1px 0;white-space:nowrap}
+.scorebar{display:flex;align-items:center;gap:8px}
+.scorebar .bar{flex:1;height:6px;background:var(--s100);border-radius:3px;min-width:60px;overflow:hidden}
+.scorebar .bar i{display:block;height:100%;background:var(--g500);border-radius:3px}
+.linkish{border:0;background:none;padding:0;color:var(--s800);font-weight:500;text-align:left}
+.linkish:hover{color:var(--g700);text-decoration:underline}
+
+/* scoring */
+.scoring{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.scoring{grid-template-columns:1fr}}
+.side{background:var(--s50);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:18px}
+.side h3{display:flex;align-items:center;gap:8px}
+.side h3 .btns{margin-left:auto;display:flex;gap:6px}
+.cat{display:flex;flex-direction:column;gap:10px;background:var(--white);border:1px solid var(--s100);border-radius:6px;padding:12px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cat-h strong{font-weight:600;color:var(--s800)}
+.lever{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px;align-items:center}
+.lever label{font-size:13px;color:var(--s700)}
+.lever .pct{grid-row:span 2;text-align:right;font-variant-numeric:tabular-nums;color:var(--s600);font-size:12.5px}
+.lever input[type=range]{width:100%;accent-color:var(--g600)}
+.split{display:flex;flex-direction:column;gap:6px}
+.split-labels{display:flex;justify-content:space-between;font-size:13px}
+.split input{width:100%;accent-color:var(--g600)}
+.attr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.attr .val{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--s600);text-align:right;min-width:44px}
+.attr input{grid-column:1/-1;width:100%;accent-color:var(--g600)}
+.attr .rm{border:0;background:none;color:var(--s400);padding:0 2px}
+.addrow{display:flex;gap:6px}
+.addrow select{flex:1;min-width:0;border:1px solid var(--s300);border-radius:6px;padding:4px 6px;background:var(--white)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border:1px solid var(--s100);border-radius:6px;padding:12px 14px}
+.stat b{display:block;font-family:var(--display);font-weight:500;font-size:24px;line-height:30px;color:var(--s800)}
+.stat span{color:var(--s500);font-size:12.5px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters input[type=search]{border:1px solid var(--s300);border-radius:6px;padding:4px 10px;min-width:0;flex:1 1 180px;max-width:260px}
+.seg{display:inline-flex;border:1px solid var(--s300);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--white);padding:3px 10px;font-size:12.5px;color:var(--s600)}
+.seg button+button{border-left:1px solid var(--s300)}
+.seg button[aria-pressed="true"]{background:var(--s800);color:var(--white)}
+.delta{font-size:11.5px;font-variant-numeric:tabular-nums}
+.delta.up{color:var(--g700)}.delta.dn{color:var(--red)}
+.chart svg{width:100%;height:auto;display:block}
+.eval{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.eval{grid-template-columns:1fr}}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:var(--white);border:1px solid var(--s300);border-radius:8px;max-width:620px;width:100%;max-height:85vh;overflow:auto}
+.modal .panel-h button{margin-left:auto}
+
+/* deep dives */
+.dd{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.dd{grid-template-columns:1fr}}
+.ddlist{display:flex;flex-direction:column;border:1px solid var(--s100);border-radius:6px;overflow:hidden}
+.ddlist button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--s100);background:var(--white);padding:10px 12px}
+.ddlist button:last-child{border-bottom:0}
+.ddlist button:hover{background:var(--s50)}
+.ddlist button[aria-current="true"]{background:var(--g50)}
+.ddlist .rk{font-variant-numeric:tabular-nums;color:var(--s500);font-size:12.5px}
+.ddlist .nm{font-weight:500;color:var(--s800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ddhead h2{margin-right:auto}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--s600);font-size:13px}
+.facts b{font-weight:500;color:var(--s800)}
+.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--s100);overflow-x:auto}
+.subtabs button{border:0;background:none;padding:8px 10px;color:var(--s500);border-bottom:2px solid transparent;font-weight:500;white-space:nowrap}
+.subtabs button[aria-selected="true"]{color:var(--g700);border-bottom-color:var(--g600)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.block{border:1px solid var(--s100);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.block ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.timeline{list-style:none;padding:0 !important}
+.timeline li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px}
+.timeline .d{color:var(--s500);font-size:12.5px;font-variant-numeric:tabular-nums}
+
+/* org chart */
+.orgwrap{overflow-x:auto;border:1px solid var(--s100);border-radius:6px;padding:8px 8px 20px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--s600)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.tree{display:inline-block;min-width:100%}
+.tree ul{padding-top:18px;position:relative;display:flex;justify-content:center;margin:0;padding-left:0}
+.tree li{list-style:none;position:relative;padding:18px 5px 0;display:flex;flex-direction:column;align-items:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:1px solid var(--s300)}
+.tree li::after{right:auto;left:50%;border-left:1px solid var(--s300)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:1px solid var(--s300);border-radius:0 4px 0 0}
+.tree li:first-child::after{border-radius:4px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:1px solid var(--s300);height:18px}
+.tree>ul{padding-top:0}
+.node{border:1px solid var(--s200);border-radius:6px;background:var(--white);padding:8px 10px;width:168px;text-align:left;display:flex;flex-direction:column;gap:2px}
+.node b{font-weight:500;color:var(--s800);font-size:13px;line-height:18px}
+.node .t{font-size:12px;line-height:16px;color:var(--s600)}
+.node .n{font-size:11.5px;line-height:16px;color:var(--amber)}
+.node.Buyer{border-color:var(--g600);box-shadow:inset 0 0 0 1px var(--g600)}
+.node.Champion{border-color:var(--g400);background:var(--g50)}
+.node.Influencer{border-color:var(--s400);border-style:dashed}
+.role{font-size:11px;line-height:16px;font-weight:600;color:var(--g700)}
+.node.Influencer .role{color:var(--s600)}
+
+/* events */
+.evgrid{display:flex;flex-direction:column;gap:12px}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:14px;border:1px solid var(--s100);border-radius:6px;padding:14px 16px;align-items:start}
+@media (max-width:640px){.ev{grid-template-columns:64px minmax(0,1fr)}.ev .evact{grid-column:1/-1}}
+.evdate{border:1px solid var(--s200);border-radius:6px;text-align:center;padding:6px 4px}
+.evdate b{display:block;font-family:var(--display);font-weight:500;font-size:22px;line-height:26px;color:var(--s800)}
+.evdate span{font-size:12px;color:var(--s500)}
+.ev h3{font-size:15.5px}
+.evacc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acc-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--s200);border-radius:999px;padding:1px 10px 1px 3px;font-size:12.5px}
+.acc-pill .tier{font-size:11px;line-height:17px;min-width:20px}
+.evact{max-width:280px;font-size:13px;color:var(--s600)}
+
+/* inbound */
+.ib{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.ibform{display:flex;gap:8px;flex-wrap:wrap}
+.ibform input{flex:1 1 260px;min-width:0;border:1px solid var(--s300);border-radius:6px;padding:8px 12px;font-size:15px}
+.examples{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.examples button{border:1px dashed var(--s300);background:var(--white);border-radius:999px;padding:1px 10px;font-size:12.5px;color:var(--s600)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:800px){.flow{grid-template-columns:1fr}}
+.step{border:1px solid var(--s100);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.step .st{font-size:12px;font-weight:600}
+.step.ok .st{color:var(--g700)}
+.step.warn .st{color:var(--amber)}
+.step.off .st{color:var(--s400)}
+.step b{font-weight:500;color:var(--s800);font-size:13.5px}
+.ba td:first-child{color:var(--s500);white-space:nowrap;width:160px}
+.reply{white-space:pre-wrap;border:1px solid var(--s100);border-radius:6px;padding:12px 14px;font-size:13.5px;color:var(--s700)}
+.note{border:1px solid var(--s200);border-radius:6px;padding:12px 14px;color:var(--s600);font-size:13px}
+
+/* source tracing */
+.src{border-bottom:1px dotted var(--s400);cursor:help;border-radius:2px}
+.src:hover,.src:focus-visible{background:var(--g50);border-bottom-color:var(--g600)}
+.tag .src,.src .tag{cursor:help}
+.srctip{position:fixed;z-index:60;max-width:300px;background:var(--white);border:1px solid var(--s300);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:18px;box-shadow:0 4px 16px rgba(15,23,42,.12)}
+.srctip-h{font-weight:600;color:var(--s800)}
+.srctip a{color:var(--g700);font-weight:500;text-decoration:none}
+.srctip a:hover{text-decoration:underline}
+.srcurl{font-family:var(--mono);font-size:11px;color:var(--s500);word-break:break-all}
+/* deep dive additions */
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.why3{grid-template-columns:1fr}}
+.stage{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;line-height:20px;white-space:nowrap;background:var(--s100);color:var(--s600)}
+.stage.in-flight,.stage.hiring{background:var(--g100);color:var(--g800)}
+.stage.pilot{background:var(--amber-bg);color:var(--amber)}
+.fin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--s100);border-radius:6px;overflow:hidden}
+@media (max-width:700px){.fin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fin-i{padding:12px 14px;border-right:1px solid var(--s100);border-bottom:1px solid var(--s100);display:flex;flex-direction:column;gap:2px;min-width:0}
+.fin dt{color:var(--s500);font-size:12.5px}
+.fin dd{margin:0;font-family:var(--display);font-size:18px;line-height:24px;color:var(--s800)}
+.fin .up{color:var(--g700)}.fin .dn{color:var(--red)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.doors{grid-template-columns:1fr}}
+.door{border:1px solid var(--s200);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.door .facts{gap:4px 14px}
+.init{display:inline-block;margin-top:2px;background:var(--g50);border:1px solid var(--g200);color:var(--g800);border-radius:4px;padding:1px 8px;font-size:13px;font-weight:500}
+.iblist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ba td:first-child{vertical-align:top}
+.ba td:nth-child(2):empty::after{content:"";display:block;height:21px}
+.icpbox{background:var(--white);border:1px solid var(--s100);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.icpbox a{color:var(--g700);font-weight:500;text-decoration:none}
+.icpg{display:flex;flex-direction:column;gap:2px}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="Sumble">
+      <span>Sumble</span><span class="x" aria-hidden="true">×</span><span class="cust" id="custName">Company</span>
+    </div>
+    <div class="meta">
+      <span class="chip" id="preparedFor"></span>
+      <span class="chip ex" id="exampleChip" hidden>Example data</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Brief sections">
+  <div class="wrap" role="tablist" id="tabbar"></div>
+</nav>
+<main class="wrap" id="app"></main>
+
+<script>
+/* BRIEF DATA: injected by scripts/build_brief.py. Schema: references/data-contract.md */
+const BRIEF = /*__BRIEF_DATA__*/null;
+/* ================================================================
+   Example generators — used only when an account has no `deep` data.
+   A real brief supplies acc.deep with the same shape, every fact carrying
+   a `src` = {p: page, id?, detail, date?, url?} that points at sumble.com.
+   ================================================================ */
+const FIRST=["Dana","Marcus","Priya","Owen","Leah","Theo","Nadia","Caleb","Imani","Rafael","Hannah","Jun","Sofia","Ethan","Maya","Victor","Ruth","Andre","Keiko","Liam","Grace","Omar","Elena","Felix"];
+const LAST=["Reyes","Okafor","Nair","Lindqvist","Brennan","Castillo","Haddad","Whitaker","Moreau","Tanaka","Sullivan","Ibarra","Kowalski","Mensah","Delgado","Fischer","Park","Abara","Novak","Quinn","Ferreira","Holt","Varga","Choi"];
+function seeded(i){let s=(i+1)*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+function daysAgo(n){const d=new Date(BRIEF.date+"T12:00:00");d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
+const IND_INIT={Banking:"Real-time fraud detection platform",Insurance:"Claims data modernization",Healthcare:"Patient data platform consolidation","Life sciences":"Clinical trial data pipeline rebuild",Logistics:"Real-time shipment visibility",Manufacturing:"Factory telemetry platform",Energy:"Grid sensor analytics",Fintech:"Payments data platform scale-out",Telecom:"Network analytics modernization",Aerospace:"Engineering data lake",Software:"Product analytics rebuild","Consumer goods":"Demand forecasting rebuild",Retail:"Unified customer data platform",Media:"Audience data platform",Automotive:"Connected vehicle data pipeline"};
+function exampleDeep(acc,idx){
+  const r=seeded(idx*7+3);const rint=(a,b)=>a+Math.floor(r()*(b-a+1));
+  let pid=48210+idx*97;
+  const person=(title,team,extra={})=>({name:FIRST[rint(0,FIRST.length-1)]+" "+LAST[rint(0,LAST.length-1)],title,team,pid:String(++pid),...extra});
+  const newHire=acc.tags.includes("New exec hire");
+  const ib=Object.entries(BRIEF.inbound.people).find(([e])=>e.endsWith("@"+acc.domain));
+  const ibp=ib?ib[1]:null;
+
+  // org chart
+  const vpData=person("VP, Data & Analytics","Data & Analytics",{role:"Buyer",note:newHire?"New hire · 4 months":""});
+  const headDP=person("Head of Data Platform","Data Platform",{role:"Champion"});
+  const mgrAE=person("Manager, Analytics Engineering","Analytics Engineering");
+  const dirPE=person("Director, Platform Engineering","Platform Engineering",{role:"Champion",note:"Posted 4 platform roles"});
+  const dirDE=person("Director, Data Engineering","Data Engineering");
+  const ciso=person("CISO","Security",{role:"Influencer"});
+  const dirSE=person("Director, Security Engineering","Security Engineering");
+  dirDE.children=[];
+  if(ibp){const n={name:ibp.name,title:ibp.title,pid:ibp.pid};
+    if(ibp.seniority==="VP")Object.assign(vpData,n);
+    else if(ibp.seniority==="Director")Object.assign(mgrAE,n);
+    else dirDE.children.push({...n,team:"Data Engineering"});}
+  vpData.children=[headDP,mgrAE];
+  const org={...person("Chief Technology Officer","Technology"),children:[
+    {...person("VP, Engineering","Engineering"),children:[dirPE,dirDE]},
+    vpData,{...ciso,children:[dirSE]}]};
+
+  // tech + jobs
+  const tech=["Snowflake","dbt","Airflow","Kubernetes","Terraform","Datadog"].slice(0,3+rint(0,2));
+  const job=()=>String(rint(41000000,49999999));
+  const openRoles=Math.max(2,Math.round(acc.raw.hiring/8));
+
+  // initiatives, each owned by someone in the org chart
+  const inits=[
+    {name:IND_INIT[acc.industry]||"Data platform consolidation",stage:"Hiring",team:"Data Engineering",owner:dirDE,
+      evidence:`${rint(2,5)} job posts name this project`,src:{p:"jobs",detail:`Job posts mentioning the project, last 90 days`,date:`Latest post ${fmtD(daysAgo(rint(3,20)))}`}},
+    {name:"Cloud warehouse migration",stage:acc.raw.projects>=70?"In flight":"Planning",team:"Data Platform",owner:vpData,
+      evidence:"Job post: “migrate legacy warehouse by Q3 2027”",src:{p:"job",id:job(),detail:"Senior Data Platform Engineer posting, requirements section",date:`Posted ${fmtD(daysAgo(rint(10,40)))}`}},
+    {name:"Internal GenAI assistant",stage:"Pilot",team:"Platform Engineering",owner:dirPE,
+      evidence:"ML platform roles mention an internal LLM assistant",src:{p:"jobs",detail:"ML Platform Engineer postings",date:`Latest post ${fmtD(daysAgo(rint(5,30)))}`}},
+  ];
+  if(r()>.5)inits.push({name:"Zero-trust access rollout",stage:"Planning",team:"Security Engineering",owner:ciso,
+      evidence:"Security roles reference a zero-trust program",src:{p:"jobs",detail:"Security Engineer postings",date:`Latest post ${fmtD(daysAgo(rint(15,60)))}`}});
+
+  // doors: teams to reach, each tied to an initiative
+  const doors=[
+    {team:"Data Platform",teamId:String(rint(9000,9999)),size:rint(14,40),openRoles:Math.ceil(openRoles/2),initiative:inits[1].name,leader:vpData,entry:headDP,
+      why:`Owns the warehouse migration and has the most open roles. ${headDP.name} runs it day to day.`},
+    {team:"Platform Engineering",teamId:String(rint(9000,9999)),size:rint(20,60),openRoles:rint(2,5),initiative:inits[2].name,leader:dirPE,entry:dirPE,
+      why:`Building the GenAI pilot on shared infrastructure; ${dirPE.name.split(" ")[0]} posted 4 platform roles this quarter.`},
+    {team:"Data Engineering",teamId:String(rint(9000,9999)),size:rint(10,35),openRoles:rint(1,4),initiative:inits[0].name,leader:dirDE,entry:dirDE,
+      why:`Runs the ${inits[0].name.toLowerCase()}. Pipelines are the bottleneck the job posts describe.`},
+  ];
+  doors.forEach(d=>d.src={p:"team",id:d.teamId,detail:`${d.team} team: ${d.size} people, ${d.openRoles} open roles`});
+
+  // why
+  const whyAnything=[
+    {t:`The data org is ${rint(40,140)} people and growing, with ${openRoles} data roles open. Headcount alone won't close the backlog.`,src:{p:"teams",detail:"Data & Analytics team size and open roles"}},
+    {t:"Job posts describe nightly batch jobs that miss morning reporting deadlines.",src:{p:"job",id:job(),detail:"Data Engineer posting, responsibilities section",date:`Posted ${fmtD(daysAgo(rint(8,45)))}`}},
+    {t:`${rint(2,4)} overlapping BI and pipeline tools in the stack, each maintained separately.`,src:{p:"techs",detail:"BI and orchestration tools detected"}},
+  ];
+  const whyNow=[];
+  if(newHire)whyNow.push({t:`${vpData.name} started as VP, Data & Analytics 4 months ago and is setting the 2027 roadmap.`,src:{p:"person",id:vpData.pid,detail:"Role start date from people data",date:`Started ${fmtD(daysAgo(122))}`}});
+  if(acc.tags.includes("Recent funding"))whyNow.push({t:"Raised a new round this year; engineering headcount is up since.",src:{p:"signals",detail:"Funding signal",date:fmtD(daysAgo(rint(60,150)))}});
+  if(acc.raw.hiring>=70)whyNow.push({t:`${openRoles} open roles name the target stack, posted in the last 90 days.`,src:{p:"jobs",detail:"Matching job posts, last 90 days"}});
+  if(acc.raw.projects>=70)whyNow.push({t:"A job post sets a Q3 2027 deadline for the warehouse migration.",src:inits[1].src});
+  if(acc.tags.includes("Competitor installed"))whyNow.push({t:"A competitor shows up in the stack; renewal timing is worth confirming.",src:{p:"techs",detail:"Competitor technology detected in job posts"}});
+  if(!whyNow.length)whyNow.push({t:"No fresh trigger in the last 90 days. Keep warm and watch for signals.",src:{p:"signals",detail:"No new signals in 90 days"}});
+  const C=BRIEF.customer;
+  const whyUs=[
+    {t:`Runs ${tech[0]} and ${tech[1]}, which ${C} works with as-is.`,src:{p:"techs",detail:`${tech[0]} and ${tech[1]} detected`}},
+    {t:`The ${inits[1].name.toLowerCase()} is the project ${C} shortens, and it has a deadline.`,src:inits[1].src},
+    {t:`${vpData.name} owns the budget${newHire?" and is new enough to be choosing vendors now":""}.`,src:{p:"person",id:vpData.pid,detail:`${vpData.title}, ${vpData.team}`}},
+  ];
+  const timeline=[
+    {d:rint(5,15),t:"Posted Senior Platform Engineer role naming the target stack",src:{p:"job",id:job(),detail:"Senior Platform Engineer posting"}},
+    newHire?{d:122,t:`${vpData.name} joined as VP, Data & Analytics`,src:{p:"person",id:vpData.pid,detail:"New role detected"}}:{d:rint(20,35),t:"Data team grew 8% quarter over quarter",src:{p:"trends",detail:"Data & Analytics headcount trend"}},
+    {d:rint(36,50),t:"Job post references a warehouse migration",src:inits[1].src},
+    {d:rint(55,80),t:"Two data engineering hires from a competitor's customer base",src:{p:"people",detail:"New hires, Data Engineering"}},
+  ].sort((a,b)=>a.d-b.d);
+
+  // financials (fields match the sumble.com organization page)
+  const isPublic=acc.employees>10000&&r()>.35;
+  const months=Array.from({length:12},(_,i)=>i);
+  const growth=(acc.raw.hiring-50)/400; // ±12%
+  const headcount=months.map(i=>Math.round(acc.employees/(1+growth)*(1+growth*i/11)*(1+(r()-.5)*.01)));
+  const recent=acc.tags.includes("Recent funding");
+  const roundTypes=isPublic?["Series D","IPO","Post-IPO equity"]:acc.employees<3000?["Series A","Series B","Series C"]:["Series B","Series C","Private equity"];
+  const base=acc.employees*rint(18,40)*1000;
+  const rounds=roundTypes.map((t,i)=>({date:daysAgo(recent&&i===2?rint(60,150):(2-i)*rint(380,720)+rint(200,500)),type:t,amount:Math.round(base*(0.2+i*0.35)/1e6)*1e6,lead:["Granite Peak Ventures","Harbor Lane Capital","Northfield Partners","Cedar Row Equity"][rint(0,3)]}));
+  rounds.forEach(x=>x.src={p:"signals",detail:`${x.type} funding signal, press sources attached`,date:fmtD(x.date)});
+  const last=rounds[rounds.length-1];
+  const fin={
+    founded:1950+rint(0,65),
+    ownership:isPublic?"Public":"Private",
+    ticker:isPublic?acc.name.replace(/[^A-Z]/g,"").padEnd(3,"X").slice(0,4):"",
+    employees:acc.employees,
+    growth12:(headcount[11]-headcount[0])/headcount[0],
+    lastRound:last.type,lastAmount:last.amount,lastDate:last.date,
+    totalRaised:rounds.reduce((s,x)=>s+x.amount,0),
+    valuation:Math.round(base*rint(6,14)/1e8)*1e8,
+    headcount,rounds,
+  };
+
+  const contacts=[vpData,headDP,dirPE,dirDE,ciso].map(n=>({...n,
+    initiative:(inits.find(i=>i.owner===n)||inits.find(i=>i.team===n.team)||{}).name||"",
+  }));
+  return {whyAnything,whyNow,whyUs,initiatives:inits,doors,tech,timeline,org,contacts,fin};
+}
+function fmtD(iso){return new Date(iso+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+
+/* ================================================================
+   App
+   ================================================================ */
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("en-US");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- source tracing: every shown fact links back to sumble.com ---------- */
+const PAGE_LABEL={overview:"Organization overview",techs:"Technologies",jobs:"Jobs",job:"Job post",people:"People",person:"Person profile",teams:"Teams",team:"Team",signals:"Signals",event:"Event",trends:"Trends"};
+function srcUrl(acc,s){
+  if(s.url)return s.url;
+  const b="https://sumble.com",o=acc?acc.slug:"";
+  switch(s.p){
+    case "techs":return `${b}/orgs/${o}/techs`;
+    case "jobs":return `${b}/orgs/${o}/jobs`;
+    case "job":return `${b}/jobs/${o}/${s.id}`;
+    case "people":return `${b}/orgs/${o}/people`;
+    case "person":return `${b}/orgs/${o}/people/${s.id}`;
+    case "teams":return `${b}/orgs/${o}/teams`;
+    case "team":return `${b}/orgs/${o}/teams/${s.id}`;
+    case "signals":return `${b}/orgs/${o}/signals`;
+    case "event":return `${b}/signals/oe/${s.id}`;
+    case "trends":return `${b}/orgs/${o}/trends`;
+    default:return `${b}/orgs/${o}`;
+  }
+}
+const SRC=[],SRCK=new Map();
+function T(html,acc,s){
+  if(!s)return html;
+  const k=(acc?acc.slug:"")+"|"+JSON.stringify(s);
+  let i=SRCK.get(k);if(i===undefined){i=SRC.length;SRC.push({acc,s});SRCK.set(k,i)}
+  return `<span class="src" tabindex="0" data-s="${i}">${html}</span>`;
+}
+const tip=document.createElement("div");tip.className="srctip";tip.hidden=true;tip.setAttribute("role","tooltip");document.body.appendChild(tip);
+let tipEl=null,tipPinned=false,tipHide=null;
+function showTip(el){
+  clearTimeout(tipHide);const {acc,s}=SRC[+el.dataset.s];const url=srcUrl(acc,s);
+  tip.innerHTML=`<div class="srctip-h">Source: Sumble ${esc(PAGE_LABEL[s.p]||"")}</div>
+    ${acc?`<div class="small muted">${esc(acc.name)}</div>`:""}
+    ${s.detail?`<p>${esc(s.detail)}</p>`:""}${s.date?`<p class="small muted">${esc(s.date)}</p>`:""}
+    <a href="${esc(url)}" target="_blank" rel="noopener">Open on sumble.com ↗</a>
+    <div class="srcurl">${esc(url.replace("https://",""))}</div>
+    ${BRIEF.example?`<p class="small" style="color:var(--amber)">Example link. Real briefs point at the live page.</p>`:""}`;
+  tip.hidden=false;tipEl=el;
+  const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let left=Math.min(Math.max(8,r.left),innerWidth-tw-8);
+  let top=r.bottom+6;if(top+th>innerHeight-8)top=Math.max(8,r.top-th-6);
+  tip.style.left=left+"px";tip.style.top=top+"px";
+}
+function hideTip(){tip.hidden=true;tipEl=null;tipPinned=false}
+document.addEventListener("mouseover",e=>{const el=e.target.closest(".src");if(el&&!tipPinned)showTip(el);else if(e.target.closest(".srctip"))clearTimeout(tipHide)});
+document.addEventListener("mouseout",e=>{if(tipPinned)return;if(e.target.closest(".src")||e.target.closest(".srctip")){clearTimeout(tipHide);tipHide=setTimeout(hideTip,220)}});
+document.addEventListener("click",e=>{
+  const el=e.target.closest(".src");
+  if(el&&!e.target.closest("a,button")){if(tipPinned&&tipEl===el){hideTip()}else{showTip(el);tipPinned=true}return}
+  if(!e.target.closest(".srctip"))hideTip();
+},true);
+document.addEventListener("focusin",e=>{const el=e.target.closest(".src");if(el)showTip(el)});
+document.addEventListener("focusout",e=>{if(e.target.closest(".src")&&!tipPinned){tipHide=setTimeout(hideTip,220)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip();if(e.key==="Enter"&&e.target.classList.contains("src")){const u=srcUrl(SRC[+e.target.dataset.s].acc,SRC[+e.target.dataset.s].s);window.open(u,"_blank","noopener")}});
+window.addEventListener("scroll",()=>{if(!tip.hidden)hideTip()},{passive:true,capture:true});
+const money=n=>n>=1e9?"$"+(n/1e9).toFixed(1).replace(/\.0$/,"")+"B":n>=1e6?"$"+Math.round(n/1e6)+"M":"$"+fmt(n);
+
+const ACCOUNTS=BRIEF.accounts.map((a,i)=>{const o={owner:"",hq:"",industry:"",employees:0,domain:"",...a,tags:a.tags||[],raw:a.raw||{}};o.slug=o.slug||slugify(o.name);if(!o.deep&&BRIEF.example)o.deep=exampleDeep(o,i);return o});
+const byName=Object.fromEntries(ACCOUNTS.map(a=>[a.name,a]));
+const byDomain=Object.fromEntries(ACCOUNTS.flatMap(a=>[a.domain,...(a.domains||[])].filter(Boolean).map(d=>[d.toLowerCase().replace(/^www\./,""),a])));
+const ALL_TAGS=[...new Set([...ACCOUNTS.flatMap(a=>a.tags),...BRIEF.scoring.attributes.map(x=>x.tag)])].sort();
+const CUSTOMER_TAG="Existing customer";
+
+const DEFAULT=JSON.parse(JSON.stringify(BRIEF.scoring));
+let W=JSON.parse(JSON.stringify(DEFAULT));
+try{const saved=localStorage.getItem("brief-weights:"+BRIEF.customer);if(saved)W=JSON.parse(saved)}catch(e){}
+
+function scoreAcc(a,w=W){
+  const catTotal=w.categories.reduce((s,c)=>s+c.weight,0)||1;
+  let total=0;const parts=[];
+  for(const c of w.categories){
+    const sw=c.signals.reduce((s,x)=>s+x.weight,0)||1;
+    for(const s of c.signals){
+      const eff=(s.weight/sw)*(c.weight/catTotal);
+      const contrib=(a.raw[s.key]??0)*eff;
+      total+=contrib;parts.push({key:s.key,cat:c.label,label:s.label,page:s.page,desc:s.desc,raw:a.raw[s.key]??0,eff,contrib});
+    }
+  }
+  let mult=1;const mults=[];
+  for(const at of w.attributes){if(a.tags.includes(at.tag)&&at.amt){mult*=1+at.amt/100;mults.push(at)}}
+  return {score:clamp(total*mult,0,100),base:total,mult,parts,mults};
+}
+function tierOf(s,w=W){return s>=w.tiers.A?"A":s>=w.tiers.B?"B":"C"}
+function ranked(w=W){
+  return ACCOUNTS.map(a=>{const r=scoreAcc(a,w);return {a,...r,tier:tierOf(r.score,w)}}).sort((x,y)=>y.score-x.score).map((r,i)=>({...r,rank:i+1}));
+}
+const DEFAULT_RANK=Object.fromEntries(ranked(DEFAULT).map(r=>[r.a.name,r.rank]));
+
+/* ---------- routing ---------- */
+const VIEWS=[
+  {id:"home",label:"Overview"},
+  {id:"scoring",label:"Account scoring"},
+  {id:"deep-dives",label:"Deep dives"},
+  {id:"events",label:"Events"},
+  {id:"inbound",label:"Inbound enrichment"},
+];
+let current="home";
+function go(id){if(!VIEWS.some(v=>v.id===id))id="home";current=id;
+  if(("#"+id)!==location.hash&&!(id==="home"&&!location.hash)){try{history.replaceState(null,"",id==="home"?location.pathname+location.search:"#"+id)}catch(e){}}
+  render();window.scrollTo({top:0})}
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)||"home"));
+
+function renderTabs(){
+  $("#tabbar").innerHTML=VIEWS.map(v=>`<button class="tab" role="tab" aria-selected="${v.id===current}" data-go="${v.id}">${v.label}</button>`).join("");
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}});
+
+function render(){
+  renderTabs();
+  const app=$("#app");
+  ({home:renderHome,scoring:renderScoring,"deep-dives":renderDeep,events:renderEvents,inbound:renderInbound})[current](app);
+}
+
+/* ---------- home ---------- */
+const THUMBS={
+  scoring:`<svg viewBox="0 0 240 130" aria-hidden="true"><g>${[78,64,58,46,38,30,22].map((w,i)=>`<rect x="40" y="${8+i*17}" width="${w*2.4}" height="10" rx="2" fill="${i<2?"#16a34a":i<4?"#4ade80":"#bbf7d0"}"/><circle cx="${40+w*2.4}" cy="${13+i*17}" r="4" fill="#14532d"/><rect x="8" y="${10+i*17}" width="22" height="6" rx="2" fill="#e2e8f0"/>`).join("")}</g></svg>`,
+  deep:`<svg viewBox="0 0 240 130" aria-hidden="true"><g stroke="#cbd5e1" fill="none"><path d="M120 30v14M50 44h140M50 44v14M120 44v14M190 44v14M50 82v10M30 92h40M30 92v8M70 92v8M190 82v10M170 92h40M170 92v8M210 92v8"/></g><rect x="96" y="8" width="48" height="22" rx="4" fill="#14532d"/><rect x="26" y="58" width="48" height="24" rx="4" fill="#16a34a"/><rect x="96" y="58" width="48" height="24" rx="4" fill="#86efac"/><rect x="166" y="58" width="48" height="24" rx="4" fill="#4ade80"/>${[14,54,154,194].map((x,i)=>`<rect x="${x}" y="100" width="32" height="18" rx="3" fill="${["#bbf7d0","#dcfce7","#bbf7d0","#22c55e"][i]}"/>`).join("")}</svg>`,
+  events:`<svg viewBox="0 0 240 130" aria-hidden="true">${Array.from({length:35},(_,i)=>{const c=i%7,r=Math.floor(i/7);const v=[0,2,0,1,3,0,0,1,0,2,0,0,4,1,0,3,1,0,2,0,0,2,0,0,1,4,0,1,0,1,3,0,0,2,0][i];return `<rect x="${12+c*32}" y="${6+r*24}" width="28" height="20" rx="3" fill="${["#f0fdf4","#bbf7d0","#4ade80","#16a34a","#14532d"][v]}"/>`}).join("")}</svg>`,
+  inbound:`<svg viewBox="0 0 240 130" aria-hidden="true"><path d="M30 8h180l-30 30H60z" fill="#bbf7d0"/><path d="M60 42h120l-22 28H82z" fill="#4ade80"/><path d="M82 74h76l-16 24H98z" fill="#16a34a"/><path d="M98 102h44l-8 20h-28z" fill="#14532d"/><circle cx="212" cy="112" r="10" fill="#22c55e"/><path d="M207 112l4 4 6-8" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+};
+function renderHome(app){
+  const r=ranked();const a=r.filter(x=>x.tier==="A").length;
+  const nextEv=[...(BRIEF.events||[])].sort((x,y)=>x.date.localeCompare(y.date))[0];
+  app.innerHTML=`<div class="view">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h1>Account brief for ${esc(BRIEF.customer)}</h1>
+      <p class="lede">${esc(BRIEF.icp?.summary||"")}</p>
+    </div>
+    <div class="tiles">
+      <button class="tile" data-go="scoring"><h2>Account scoring</h2><p>${ACCOUNTS.length} accounts ranked on ICP fit and timing. ${a} land in tier A. Drag the levers to re-rank.</p>${THUMBS.scoring}<span class="go">Open scoring</span></button>
+      <button class="tile" data-go="deep-dives"><h2>Deep dives</h2><p>The top ${topTen().length} accounts: why now, financials, initiatives, the teams to reach and their org chart.</p>${THUMBS.deep}<span class="go">Open deep dives</span></button>
+      <button class="tile" data-go="events"><h2>Events</h2><p>${nextEv?`${BRIEF.events.length} upcoming events where accounts on this list will be. Next: ${esc(nextEv.name)}, ${fmtDate(nextEv.date)}.`:"No upcoming events found for accounts on this list yet."}</p>${THUMBS.events}<span class="go">Open events</span></button>
+      <button class="tile" data-go="inbound"><h2>Inbound enrichment</h2><p>Paste an email. Get the person, the account, its score and where to route it.</p>${THUMBS.inbound}<span class="go">Open enrichment</span></button>
+    </div>
+  </div>`;
+}
+function fmtDate(d,opts={month:"short",day:"numeric",year:"numeric"}){return new Date(d+"T12:00:00").toLocaleDateString("en-US",opts)}
+
+/* ---------- scoring ---------- */
+let scoreFilter={q:"",tier:"all"};
+function renderScoring(app){
+  app.innerHTML=`<div class="view">
+    <div style="display:flex;flex-direction:column;gap:6px"><h1>Account scoring</h1>
+    <p class="lede">Each account gets an ICP fit score and a timing score from Sumble data. The levers set how much each one counts. Categories sum to 100%, and signals inside a category sum to 100% of it.</p></div>
+    <div class="scoring">
+      <aside class="side" id="levers"></aside>
+      <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+        <div class="stats" id="stats"></div>
+        <div class="panel">
+          <div class="panel-h"><h3>Ranked accounts</h3>
+            <div class="filters" style="margin-left:auto">
+              <input type="search" id="q" placeholder="Search accounts" value="${esc(scoreFilter.q)}" aria-label="Search accounts">
+              <div class="seg" id="tierSeg">${["all","A","B","C"].map(t=>`<button data-tier="${t}" aria-pressed="${scoreFilter.tier===t}">${t==="all"?"All":"Tier "+t}</button>`).join("")}</div>
+            </div>
+          </div>
+          <div class="tscroll"><table><thead><tr><th class="r">#</th><th>Account</th><th>Score</th><th>Tier</th><th class="r">${esc(W.categories[0].label)}</th><th class="r">${esc(W.categories[1]?.label||"")}</th><th>Attributes</th><th>Owner</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </div>
+        <div class="eval">
+          <div class="panel"><div class="panel-h"><h3>Score distribution</h3></div><div class="panel-b chart" id="dist"></div></div>
+          <div class="panel"><div class="panel-h"><h3>Attribute mix by tier</h3></div><div class="panel-b tscroll" id="mix"></div></div>
+        </div>
+      </div>
+    </div></div>`;
+  $("#q").addEventListener("input",e=>{scoreFilter.q=e.target.value;drawTable()});
+  $("#tierSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;scoreFilter.tier=b.dataset.tier;$("#tierSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawTable()});
+  drawLevers();drawResults();
+}
+function rawSrc(a,p){const r=a.rawSrc&&a.rawSrc[p.key];return r?{p:p.page,detail:p.desc,...r}:{p:p.page,detail:p.desc}}
+function catScore(a,key){const c=W.categories.find(c=>c.key===key);const sw=c.signals.reduce((s,x)=>s+x.weight,0)||1;return c.signals.reduce((s,x)=>s+(a.raw[x.key]??0)*x.weight/sw,0)}
+function drawLevers(){
+  const L=$("#levers");
+  const [c1,c2]=W.categories;
+  const usedTags=W.attributes.map(a=>a.tag);const free=ALL_TAGS.filter(t=>!usedTags.includes(t));
+  const icp=BRIEF.icp||{};
+  L.innerHTML=`
+    ${icp.groups&&icp.groups.length?`<div class="icpbox"><h3>Your ICP filters</h3><p class="muted small">${esc(icp.source||"From your Sumble company profile")}. The levers below score accounts against these.</p>${icp.groups.map(g=>`<div class="icpg"><span class="small muted">${esc(g.label)}</span><div>${g.items.map(it=>`<span class="tag">${esc(it)}</span>`).join("")}</div></div>`).join("")}${icp.editUrl?`<a class="small" href="${esc(icp.editUrl)}" target="_blank" rel="noopener">Edit your ICP on sumble.com ↗</a>`:""}</div>`:""}
+    <h3>Score weights<span class="btns"><button class="btn sm" id="save">Save</button><button class="btn sm" id="reset">Reset</button></span></h3>
+    <div class="split">
+      <div class="split-labels"><span><b style="font-weight:600">${esc(c1.label)}</b> <span class="num">${c1.weight}%</span></span><span><span class="num">${c2.weight}%</span> <b style="font-weight:600">${esc(c2.label)}</b></span></div>
+      <input type="range" id="catsplit" min="0" max="100" value="${c1.weight}" aria-label="Split between ${esc(c1.label)} and ${esc(c2.label)}">
+    </div>
+    ${W.categories.map((c,ci)=>{const sw=c.signals.reduce((s,x)=>s+x.weight,0)||1;return `<div class="cat"><div class="cat-h"><strong>${esc(c.label)}</strong><span class="muted small num">${c.weight}% of score</span></div>
+      ${c.signals.map((s,si)=>`<div class="lever"><label for="sig-${ci}-${si}" title="${esc(s.desc)}">${esc(s.label)}</label><span class="pct">${Math.round(s.weight/sw*100)}%</span><input type="range" id="sig-${ci}-${si}" data-ci="${ci}" data-si="${si}" min="0" max="100" value="${s.weight}"></div>`).join("")}</div>`}).join("")}
+    <div class="cat"><div class="cat-h"><strong>Amplify or penalize</strong></div>
+      <p class="muted small">Pick an attribute and drag right to raise, left to drop, every account carrying it.</p>
+      ${W.attributes.map((a,i)=>`<div class="attr"><span>${esc(a.tag)}</span><span style="display:flex;gap:4px;align-items:center"><span class="val">${a.amt>0?"+":""}${a.amt}%</span><button class="rm" data-rm="${i}" aria-label="Remove ${esc(a.tag)}">×</button></span><input type="range" min="-100" max="100" step="5" value="${a.amt}" data-attr="${i}" aria-label="${esc(a.tag)} multiplier"></div>`).join("")}
+      ${free.length?`<div class="addrow"><select id="addTag" aria-label="Attribute to add">${free.map(t=>`<option>${esc(t)}</option>`).join("")}</select><button class="btn sm" id="addBtn">Add</button></div>`:""}
+    </div>
+    <div class="cat"><div class="cat-h"><strong>Tier cutoffs</strong></div>
+      <div class="lever"><label for="tA">Tier A at or above</label><span class="pct">${W.tiers.A}</span><input type="range" id="tA" min="40" max="95" value="${W.tiers.A}"></div>
+      <div class="lever"><label for="tB">Tier B at or above</label><span class="pct">${W.tiers.B}</span><input type="range" id="tB" min="20" max="90" value="${W.tiers.B}"></div>
+    </div>`;
+  $("#catsplit").oninput=e=>{c1.weight=+e.target.value;c2.weight=100-c1.weight;refresh()};
+  L.querySelectorAll("[data-ci]").forEach(inp=>inp.oninput=e=>{W.categories[+inp.dataset.ci].signals[+inp.dataset.si].weight=+e.target.value;refresh()});
+  L.querySelectorAll("[data-attr]").forEach(inp=>inp.oninput=e=>{W.attributes[+inp.dataset.attr].amt=+e.target.value;refresh()});
+  L.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{W.attributes.splice(+b.dataset.rm,1);drawLevers();drawResults()});
+  const add=$("#addBtn");if(add)add.onclick=()=>{W.attributes.push({tag:$("#addTag").value,amt:20});drawLevers();drawResults()};
+  $("#tA").oninput=e=>{W.tiers.A=Math.max(+e.target.value,W.tiers.B+1);refresh()};
+  $("#tB").oninput=e=>{W.tiers.B=Math.min(+e.target.value,W.tiers.A-1);refresh()};
+  $("#reset").onclick=()=>{W=JSON.parse(JSON.stringify(DEFAULT));try{localStorage.removeItem("brief-weights:"+BRIEF.customer)}catch(e){}drawLevers();drawResults()};
+  $("#save").onclick=e=>{try{localStorage.setItem("brief-weights:"+BRIEF.customer,JSON.stringify(W));e.target.textContent="Saved";setTimeout(()=>e.target.textContent="Save",1200)}catch(err){e.target.textContent="Not saved"}};
+}
+let rafPending=false;
+function refresh(){
+  // update % labels without rebuilding sliders (keeps drag focus)
+  const L=$("#levers");const [c1,c2]=W.categories;
+  const sl=L.querySelector(".split-labels");sl.innerHTML=`<span><b style="font-weight:600">${esc(c1.label)}</b> <span class="num">${c1.weight}%</span></span><span><span class="num">${c2.weight}%</span> <b style="font-weight:600">${esc(c2.label)}</b></span>`;
+  L.querySelectorAll(".cat").forEach((el,ci)=>{const c=W.categories[ci];if(!c)return;el.querySelector(".cat-h .muted").textContent=c.weight+"% of score";const sw=c.signals.reduce((s,x)=>s+x.weight,0)||1;el.querySelectorAll(".lever .pct").forEach((p,si)=>p.textContent=Math.round(c.signals[si].weight/sw*100)+"%")});
+  L.querySelectorAll("[data-attr]").forEach(inp=>{const a=W.attributes[+inp.dataset.attr];inp.parentElement.querySelector(".val").textContent=(a.amt>0?"+":"")+a.amt+"%"});
+  const tA=$("#tA"),tB=$("#tB");tA.value=W.tiers.A;tB.value=W.tiers.B;tA.parentElement.querySelector(".pct").textContent=W.tiers.A;tB.parentElement.querySelector(".pct").textContent=W.tiers.B;
+  if(!rafPending){rafPending=true;requestAnimationFrame(()=>{rafPending=false;drawResults()})}
+}
+function drawResults(){drawStats();drawTable();drawDist();drawMix()}
+function drawStats(){
+  const r=ranked();const t={A:0,B:0,C:0};r.forEach(x=>t[x.tier]++);
+  const avg=r.reduce((s,x)=>s+x.score,0)/r.length;
+  $("#stats").innerHTML=`<div class="stat"><b class="num">${t.A}</b><span>Tier A accounts</span></div><div class="stat"><b class="num">${t.B}</b><span>Tier B accounts</span></div><div class="stat"><b class="num">${t.C}</b><span>Tier C accounts</span></div><div class="stat"><b class="num">${avg.toFixed(1)}</b><span>Average score</span></div>`;
+}
+function drawTable(){
+  const q=scoreFilter.q.trim().toLowerCase();
+  const rows=ranked().filter(x=>(scoreFilter.tier==="all"||x.tier===scoreFilter.tier)&&(!q||x.a.name.toLowerCase().includes(q)||(x.a.industry||"").toLowerCase().includes(q)));
+  $("#rows").innerHTML=rows.map(x=>{const d=DEFAULT_RANK[x.a.name]-x.rank;
+    return `<tr><td class="r num">${x.rank}${d?`<div class="delta ${d>0?"up":"dn"}">${d>0?"▲":"▼"}${Math.abs(d)}</div>`:""}</td>
+    <td><button class="linkish" data-why="${esc(x.a.name)}">${esc(x.a.name)}</button><div class="muted small">${T(`${esc(x.a.industry)} · ${fmt(x.a.employees)} emp · ${esc(x.a.hq)}`,x.a,{p:"overview",detail:"Industry, employee count and HQ"})}</div></td>
+    <td style="min-width:140px"><div class="scorebar"><span class="num" style="width:34px">${x.score.toFixed(1)}</span><span class="bar"><i style="width:${x.score}%"></i></span></div></td>
+    <td><span class="tier ${x.tier}">${x.tier}</span></td>
+    <td class="r num">${T(catScore(x.a,W.categories[0].key).toFixed(0),x.a,{p:"overview",detail:`${W.categories[0].label}: ${W.categories[0].signals.map(z=>z.label).join(", ")}. Click the account name for each signal's source.`})}</td><td class="r num">${W.categories[1]?T(catScore(x.a,W.categories[1].key).toFixed(0),x.a,{p:"signals",detail:`${W.categories[1].label}: ${W.categories[1].signals.map(z=>z.label).join(", ")}. Click the account name for each signal's source.`}):""}</td>
+    <td>${x.a.tags.map(t=>T(`<span class="tag">${esc(t)}</span>`,x.a,(x.a.tagSrc&&x.a.tagSrc[t])||{p:"overview",detail:t})).join("")||'<span class="muted">—</span>'}</td>
+    <td class="muted" style="white-space:nowrap">${esc(x.a.owner||"—")}</td></tr>`}).join("")||`<tr><td colspan="8" class="muted">No accounts match.</td></tr>`;
+  $("#rows").querySelectorAll("[data-why]").forEach(b=>b.onclick=()=>showWhy(b.dataset.why));
+}
+function showWhy(name){
+  const a=byName[name];const r=scoreAcc(a);const rk=ranked().find(x=>x.a===a);
+  const ov=document.createElement("div");ov.className="overlay";
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="Score breakdown for ${esc(name)}">
+    <div class="panel-h"><h3>${esc(name)}</h3><span class="tier ${rk.tier}">${rk.tier}</span><span class="muted num">Rank ${rk.rank} · ${r.score.toFixed(1)}</span><button class="btn sm" id="closeM">Close</button></div>
+    <div class="tscroll"><table><thead><tr><th>Signal</th><th class="r">Raw</th><th class="r">Weight</th><th class="r">Contribution</th></tr></thead><tbody>
+    ${r.parts.map(p=>`<tr><td>${esc(p.label)}<div class="muted small">${esc(p.cat)}</div></td><td class="r num">${T(String(p.raw),a,rawSrc(a,p))}</td><td class="r num">${(p.eff*100).toFixed(1)}%</td><td class="r num">${p.contrib.toFixed(1)}</td></tr>`).join("")}
+    <tr><td><b style="font-weight:600">Base score</b></td><td></td><td></td><td class="r num"><b style="font-weight:600">${r.base.toFixed(1)}</b></td></tr>
+    ${r.mults.map(m=>`<tr><td>${esc(m.tag)}</td><td></td><td class="r num">${m.amt>0?"+":""}${m.amt}%</td><td class="r num">×${(1+m.amt/100).toFixed(2)}</td></tr>`).join("")}
+    <tr><td><b style="font-weight:600">Final score</b></td><td></td><td></td><td class="r num"><b style="font-weight:600">${r.score.toFixed(1)}</b></td></tr>
+    </tbody></table></div>
+    <div class="panel-b" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="toDeep">Open deep dive</button></div></div>`;
+  document.body.appendChild(ov);
+  const close=()=>{ov.remove();document.removeEventListener("keydown",esck)};const esck=e=>{if(e.key==="Escape")close()};
+  document.addEventListener("keydown",esck);ov.onclick=e=>{if(e.target===ov)close()};$("#closeM",ov).onclick=close;
+  $("#toDeep",ov).onclick=()=>{close();ddSel=name;ddSub="overview";go("deep-dives")};
+  $("#closeM",ov).focus();
+}
+function drawDist(){
+  const r=ranked();const buckets=Array.from({length:10},(_,i)=>({lo:i*10,A:0,B:0,C:0}));
+  r.forEach(x=>{const b=Math.min(9,Math.floor(x.score/10));buckets[b][x.tier]++});
+  const max=Math.max(1,...buckets.map(b=>b.A+b.B+b.C));
+  const W_=520,H=200,pl=30,pb=26,bw=(W_-pl-10)/10;
+  const y=v=>H-pb-(v/max)*(H-pb-12);
+  let s=`<svg viewBox="0 0 ${W_} ${H}" role="img" aria-label="Number of accounts per score bucket, colored by tier">`;
+  for(let t=0;t<=max;t+=Math.max(1,Math.ceil(max/4))){s+=`<line x1="${pl}" x2="${W_-10}" y1="${y(t)}" y2="${y(t)}" stroke="#f1f5f9"/><text x="${pl-6}" y="${y(t)+4}" font-size="11" fill="#64748b" text-anchor="end">${t}</text>`}
+  buckets.forEach((b,i)=>{let acc=0;const x=pl+i*bw+4;
+    [["C","#cbd5e1"],["B","#86efac"],["A","#16a34a"]].forEach(([k,c])=>{if(b[k]){s+=`<rect x="${x}" y="${y(acc+b[k])}" width="${bw-8}" height="${y(acc)-y(acc+b[k])}" fill="${c}"><title>${b.lo}–${b.lo+10}: ${b[k]} tier ${k}</title></rect>`;acc+=b[k]}});
+    s+=`<text x="${x+(bw-8)/2}" y="${H-8}" font-size="11" fill="#64748b" text-anchor="middle">${b.lo}</text>`});
+  s+=`</svg><div class="legend" style="margin-top:8px"><span><i style="background:#16a34a"></i>Tier A</span><span><i style="background:#86efac"></i>Tier B</span><span><i style="background:#cbd5e1"></i>Tier C</span><span class="muted">Score bucket on the x-axis</span></div>`;
+  $("#dist").innerHTML=s;
+}
+function drawMix(){
+  const r=ranked();const tiers=["A","B","C"];const cnt={A:0,B:0,C:0};r.forEach(x=>cnt[x.tier]++);
+  $("#mix").innerHTML=`<table><thead><tr><th>Attribute</th>${tiers.map(t=>`<th class="r">Tier ${t}</th>`).join("")}</tr></thead><tbody>
+  ${ALL_TAGS.map(tag=>`<tr><td>${esc(tag)}</td>${tiers.map(t=>{const n=r.filter(x=>x.tier===t&&x.a.tags.includes(tag)).length;const p=cnt[t]?Math.round(n/cnt[t]*100):0;return `<td class="r num">${p}%<div class="muted small">${n} of ${cnt[t]}</div></td>`}).join("")}</tr>`).join("")}
+  </tbody></table><p class="muted small" style="margin-top:8px">Existing customers should sink once penalized. Whatever stays in tier A is the best net-new target set.</p>`;
+}
+
+/* ---------- deep dives ---------- */
+let ddSel=null,ddSub="overview";
+function topTen(){return ranked().filter(x=>x.a.deep&&!x.a.tags.includes(CUSTOMER_TAG)).slice(0,10)}
+function renderDeep(app){
+  const top=topTen();if(!top.length){app.innerHTML=`<div class="view"><h1>Deep dives</h1><p class="note">No deep dives in this brief yet. Ask your agent to run the deep-dive step of the sumble-account-brief skill.</p></div>`;return}if(!ddSel||!top.some(x=>x.a.name===ddSel))ddSel=top[0].a.name;
+  app.innerHTML=`<div class="view">
+    <div style="display:flex;flex-direction:column;gap:6px"><h1>Deep dives</h1>
+    <p class="lede">The top net-new accounts, ranked by the current scoring weights. Existing customers are left out. Hover any underlined fact to see where it came from on sumble.com.</p></div>
+    <div class="dd"><nav class="ddlist" aria-label="Top 10 accounts" id="ddlist"></nav><section id="ddbody" style="display:flex;flex-direction:column;gap:16px;min-width:0"></section></div></div>`;
+  drawDD();
+}
+const P=(acc,n,html)=>T(html??esc(n.name),acc,{p:"person",id:n.pid,url:n.url,detail:`${n.title||""}${n.team?", "+n.team:""}`});
+function drawDD(){
+  const top=topTen();
+  $("#ddlist").innerHTML=top.map((x,i)=>`<button data-acc="${esc(x.a.name)}" aria-current="${x.a.name===ddSel}"><span class="rk">${i+1}</span><span class="nm">${esc(x.a.name)}</span><span class="tier ${x.tier}">${x.tier}</span></button>`).join("");
+  $("#ddlist").querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{ddSel=b.dataset.acc;drawDD();if(innerWidth<900)$("#ddbody").scrollIntoView({behavior:"smooth"})});
+  const x=top.find(t=>t.a.name===ddSel);const a=x.a,d={whyAnything:[],whyNow:[],whyUs:[],initiatives:[],timeline:[],tech:[],doors:[],contacts:[],...a.deep},f=d.fin||{};
+  const ov=s=>({p:"overview",detail:s});
+  const subs=[["overview","Overview"],["financials","Financials"],["doors","Doors & teams"],["org","Org chart"],["contacts","Contacts & outreach"]];
+  $("#ddbody").innerHTML=`
+    <div class="ddhead"><h2>${T(esc(a.name),a,ov("Organization profile"))}</h2><span class="tier ${x.tier}">Tier ${x.tier}</span><span class="chip num">Score ${x.score.toFixed(1)} · rank ${x.rank}</span></div>
+    <div class="facts"><span>${T(`<b>${esc(a.industry)}</b>`,a,ov("Industry"))}</span><span>${T(`<b class="num">${fmt(a.employees)}</b> employees`,a,ov("Employee count"))}</span>${a.hq?`<span>HQ ${T(`<b>${esc(a.hq)}</b>`,a,ov("Headquarters location"))}</span>`:""}${a.owner?`<span>Owner <b>${esc(a.owner)}</b></span>`:""}<span class="muted">${esc(a.domain)}</span></div>
+    <div class="subtabs" role="tablist">${subs.map(([k,l])=>`<button role="tab" data-sub="${k}" aria-selected="${ddSub===k}">${l}</button>`).join("")}</div>
+    <div id="ddsub"></div>`;
+  $("#ddbody").querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{ddSub=b.dataset.sub;drawDD()});
+  const S=$("#ddsub");
+  const li=it=>`<li>${T(esc(it.t),a,it.src)}</li>`;
+  if(ddSub==="overview"){
+    S.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
+      <div class="why3">
+        <div class="block"><h3>Why anything</h3><p class="muted small">What breaks if they change nothing.</p><ul>${d.whyAnything.map(li).join("")}</ul></div>
+        <div class="block"><h3>Why now</h3><p class="muted small">What changed in the last 6 months.</p><ul>${d.whyNow.map(li).join("")}</ul></div>
+        <div class="block"><h3>Why ${esc(BRIEF.customer)}</h3><p class="muted small">Where ${esc(BRIEF.customer)} fits what they already run.</p><ul>${d.whyUs.map(li).join("")}</ul></div>
+      </div>
+      <div class="panel"><div class="panel-h"><h3>Active initiatives</h3><span class="muted small">${d.initiatives.length} found in job posts and people data</span></div>
+        <div class="tscroll"><table><thead><tr><th>Initiative</th><th>Stage</th><th>Owner</th><th>Team</th><th>Evidence</th></tr></thead><tbody>
+        ${d.initiatives.map(i=>`<tr><td><b style="font-weight:500">${esc(i.name)}</b></td><td><span class="stage ${slugify(i.stage||"")}">${esc(i.stage||"Active")}</span></td>
+          <td>${i.owner?`${P(a,i.owner)}<div class="muted small">${esc(i.owner.title||"")}</div>`:'<span class="muted">Not identified</span>'}</td>
+          <td>${i.team?T(esc(i.team),a,i.teamSrc||{p:"teams",detail:`${i.team} team`}):"—"}</td>
+          <td class="small">${T(esc(i.evidence),a,i.src)}</td></tr>`).join("")}
+        </tbody></table></div></div>
+      <div class="cols">
+        <div class="block"><h3>Recent activity</h3><ul class="timeline">${d.timeline.map(t=>`<li><span class="d">${t.date?fmtD(t.date):t.d+" days ago"}</span><span>${T(esc(t.t),a,{...t.src,date:t.src.date||(t.date?fmtD(t.date):fmtD(daysAgo(t.d)))})}</span></li>`).join("")||'<li class="muted">No recent activity found.</li>'}</ul></div>
+        <div class="block"><h3>In their stack</h3><div>${d.tech.map(t=>{const n=typeof t==="string"?t:t.name;return T(`<span class="tag">${esc(n)}</span>`,a,typeof t==="string"?{p:"techs",detail:`${n} mentioned in job posts`}:{p:"techs",detail:`${n} mentioned in job posts`,...t.src})}).join("")}</div>
+          <h3 style="margin-top:8px">Score breakdown</h3><table><tbody>${scoreAcc(a).parts.map(p=>`<tr><td style="padding:5px 0">${esc(p.label)}</td><td class="r num" style="padding:5px 0">${T(String(p.raw),a,rawSrc(a,p))}</td></tr>`).join("")}</tbody></table></div>
+      </div></div>`;
+  }else if(ddSub==="financials"){
+    const g=f.growth12;const fs=k=>(f.src&&f.src[k])||null;
+    const rows=[
+      ["Year founded",f.founded!=null?String(f.founded):null,fs("founded")||ov("Year founded")],
+      ["Ownership",f.ownership?esc(f.ownership)+(f.ticker?` · ${esc(f.ticker)}`:""):null,fs("ownership")||ov("Public or private status")],
+      ["Employees",f.employees!=null?`<span class="num">${fmt(f.employees)}</span>`:null,fs("employees")||ov("Employee count")],
+      ["Total employees",f.totalEmployees!=null?`<span class="num">${fmt(f.totalEmployees)}</span>`:null,fs("totalEmployees")||ov("Total employee count, subsidiaries included")],
+      ["12-month headcount change",g!=null?`<span class="num ${g>=0?"up":"dn"}">${g>=0?"+":""}${(g*100).toFixed(1)}%</span>`:null,fs("growth12")||{p:"trends",detail:"Headcount trend, trailing 12 months"}],
+      ["Revenue",f.revenue!=null?esc(f.revenueLabel||money(f.revenue)):null,fs("revenue")||ov("Revenue")],
+      ["Funding round",f.lastRound?esc(f.lastRound):null,fs("lastRound")||{p:"signals",detail:"Most recent funding round"}],
+      ["Funding round amount",f.lastAmount!=null?money(f.lastAmount):null,fs("lastAmount")||{p:"signals",detail:"Most recent round amount"}],
+      ["Funding date",f.lastDate?fmtD(f.lastDate):null,fs("lastDate")||{p:"signals",detail:"Most recent round announced"}],
+      ["Total funding raised",f.totalRaised!=null?money(f.totalRaised):null,fs("totalRaised")||ov("Total funding raised across rounds")],
+      ["Valuation",f.valuation!=null?money(f.valuation):null,fs("valuation")||ov("Latest reported valuation")],
+    ].filter(r=>r[1]!=null);
+    const hasHc=Array.isArray(f.headcount)&&f.headcount.length>2,hasR=Array.isArray(f.rounds)&&f.rounds.length;
+    S.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
+      ${rows.length?`<dl class="fin">${rows.map(([l,v,src])=>`<div class="fin-i"><dt>${l}</dt><dd>${T(v,a,src)}</dd></div>`).join("")}</dl>`:'<p class="note">Sumble has no financial data for this account.</p>'}
+      ${hasHc||hasR?`<div class="cols">
+        ${hasHc?`<div class="panel"><div class="panel-h"><h3>Headcount, last 12 months</h3></div><div class="panel-b chart">${hcChart(a,f.headcount)}</div></div>`:""}
+        ${hasR?`<div class="panel"><div class="panel-h"><h3>Funding history</h3></div><div class="tscroll"><table><thead><tr><th>Date</th><th>Round</th><th class="r">Amount</th><th>Lead</th></tr></thead><tbody>
+          ${[...f.rounds].reverse().map(r=>`<tr><td class="num">${T(fmtD(r.date),a,r.src)}</td><td>${esc(r.type||"")}</td><td class="r num">${r.amount!=null?T(money(r.amount),a,r.src):"—"}</td><td class="small">${esc(r.lead||"")}</td></tr>`).join("")}
+        </tbody></table></div></div>`:""}
+      </div>`:""}</div>`;
+  }else if(ddSub==="doors"){
+    S.innerHTML=`<div style="display:flex;flex-direction:column;gap:12px">
+      <p class="muted">Ordered by where to start. Each team maps to an active initiative it owns.</p>
+      <div class="doors">${d.doors.map((dr,i)=>`<article class="door">
+        <h3>${i+1}. ${T(esc(dr.team),a,dr.src)}</h3>
+        <div class="facts small">${dr.size!=null?T(`<b class="num">${dr.size}</b> people`,a,dr.src):""}${T(`<b class="num">${dr.openRoles}</b> open roles`,a,{p:"jobs",detail:`Open roles on the ${dr.team} team`})}</div>
+        <div><span class="muted small">Tied to</span><div class="init">${esc(dr.initiative)}</div></div>
+        <div class="small"><span class="muted">Leader</span> ${P(a,dr.leader)} · ${esc(dr.leader.title)}</div>
+        <div class="small"><span class="muted">Way in</span> ${P(a,dr.entry)}${dr.entry!==dr.leader?` · ${esc(dr.entry.title)}`:""}</div>
+        <p class="small">${esc(dr.why)}</p>
+        <div class="reply small">${esc(`${dr.entry.name.split(" ")[0]}, saw your team is ${dr.openRoles} roles into the ${dr.initiative.toLowerCase()}. ${BRIEF.customer} helps teams at that stage ship it without adding headcount. Worth 20 minutes?`)}</div>
+      </article>`).join("")}</div></div>`;
+  }else if(ddSub==="org"){
+    const node=n=>`<li><div class="node ${n.role||""}">${n.role?`<span class="role">${n.role}</span>`:""}<b>${n.group?esc(n.name):P(a,n)}</b><span class="t">${esc(n.title)}</span>${n.note?`<span class="n">${esc(n.note)}</span>`:""}</div>${n.children&&n.children.length?`<ul>${n.children.map(node).join("")}</ul>`:""}</li>`;
+    S.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">
+      <div class="legend"><span><i style="background:#fff;border:2px solid #16a34a"></i>Buyer</span><span><i style="background:#f0fdf4;border:1px solid #4ade80"></i>Champion</span><span><i style="background:#fff;border:1px dashed #94a3b8"></i>Influencer</span><span><i style="background:#fef3c7"></i>Recent change</span></div>
+      <div class="orgwrap"><div class="tree"><ul>${node(d.org)}</ul></div></div>
+      <p class="muted small">${esc(d.orgNote||"Reporting lines come from Sumble people data and team names in job posts.")} Hover a name for the profile. Scroll sideways on a phone.</p></div>`;
+  }else{
+    const why=c=>c.role==="Buyer"?"Owns the budget for the data platform.":c.role==="Champion"?"Runs the team that feels the pain day to day.":c.role==="Influencer"?"Signs off on security review.":"Owns the pipelines the initiative depends on.";
+    const open=c=>{const fn=c.name.split(" ")[0];return c.role==="Buyer"?`${fn}, saw ${a.name} is hiring for the ${c.initiative?c.initiative.toLowerCase():"platform team"}. Teams your size usually hit this wall in year one. Worth 20 minutes?`:c.role==="Influencer"?`${fn}, we keep security review short: SOC 2 report and data-flow diagram ready on day one.`:`${fn}, your team posted several roles this quarter for the ${c.initiative?c.initiative.toLowerCase():"platform work"}. Happy to share how similar ${a.industry.toLowerCase()} teams cut that backlog.`};
+    S.innerHTML=`<div class="panel"><div class="tscroll"><table><thead><tr><th>Name</th><th>Role</th><th>Initiative</th><th>Why them</th><th>Opening line</th></tr></thead><tbody>
+      ${d.contacts.map(c=>`<tr><td><b style="font-weight:500">${P(a,c)}</b><div class="muted small">${esc(c.title)}</div></td><td>${c.role?`<span class="tag">${esc(c.role)}</span>`:""}</td>
+      <td class="small">${esc(c.initiative||"—")}</td><td class="small">${esc(c.why||why(c))}</td><td class="small" style="min-width:240px">${esc(c.opener||open(c))}</td></tr>`).join("")}
+      </tbody></table></div></div>`;
+  }
+}
+function hcChart(a,h){
+  const W_=480,H=170,pl=44,pb=24,pt=10;const mn=Math.min(...h),mx=Math.max(...h);const pad=(mx-mn)*.25||mx*.02;const lo=mn-pad,hi=mx+pad;
+  const x=i=>pl+i*(W_-pl-12)/(h.length-1),y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+  const line=h.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+  const area=line+`L${x(h.length-1)} ${H-pb}L${x(0)} ${H-pb}Z`;
+  const ticks=[lo+(hi-lo)*.15,lo+(hi-lo)*.5,lo+(hi-lo)*.85];
+  const mlab=i=>{const d=new Date(BRIEF.date+"T12:00:00");d.setMonth(d.getMonth()-(11-i));return d.toLocaleDateString("en-US",{month:"short"})};
+  return `<svg viewBox="0 0 ${W_} ${H}" role="img" aria-label="Monthly headcount over the last 12 months">
+    ${ticks.map(t=>`<line x1="${pl}" x2="${W_-12}" y1="${y(t)}" y2="${y(t)}" stroke="#f1f5f9"/><text x="${pl-6}" y="${y(t)+4}" font-size="11" fill="#64748b" text-anchor="end">${fmt(Math.round(t/10)*10)}</text>`).join("")}
+    <path d="${area}" fill="#dcfce7"/><path d="${line}" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="${x(h.length-1)}" cy="${y(h[h.length-1])}" r="4" fill="#15803d"/>
+    ${[0,3,6,9,11].map(i=>`<text x="${x(i)}" y="${H-6}" font-size="11" fill="#64748b" text-anchor="middle">${mlab(i)}</text>`).join("")}
+  </svg><p class="small muted" style="margin-top:6px">${T("Source: Sumble trends",a,{p:"trends",detail:"Monthly headcount from people data"})}</p>`;
+}
+
+/* ---------- events ---------- */
+let evFilter="all";
+const evAcc=ev=>(ev.accounts||[]).map(x=>Array.isArray(x)?{name:x[0],role:x[1],people:x[2]}:x);
+function renderEvents(app){
+  app.innerHTML=`<div class="view">
+    <div style="display:flex;flex-direction:column;gap:6px"><h1>Events</h1>
+    <p class="lede">Upcoming events from Sumble's events data where accounts on this list are sponsoring, speaking or sending people. Hover an event or account to see the source.</p></div>
+    <div class="filters"><div class="seg" id="evSeg">${[["all","All accounts"],["A","Tier A present"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${evFilter===k}">${l}</button>`).join("")}</div></div>
+    <div class="evgrid" id="evlist"></div></div>`;
+  $("#evSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;evFilter=b.dataset.f;renderEvents(app)};
+  const tierBy=Object.fromEntries(ranked().map(x=>[x.a.name,x.tier]));
+  const evs=[...(BRIEF.events||[])].sort((x,y)=>x.date.localeCompare(y.date)).filter(ev=>evFilter==="all"||evAcc(ev).some(e=>tierBy[e.name]==="A"));
+  $("#evlist").innerHTML=evs.map(ev=>{const es={p:"event",id:ev.id,url:ev.url,detail:[ev.type,ev.city].filter(Boolean).join(", "),date:fmtD(ev.date)};return `<article class="ev">
+    <div class="evdate"><span>${fmtDate(ev.date,{month:"short"})}</span><b class="num">${fmtDate(ev.date,{day:"numeric"})}</b><span>${ev.date.slice(0,4)}</span></div>
+    <div style="min-width:0"><h3>${T(esc(ev.name),null,es)}</h3><p class="muted small">${[ev.type,ev.city].filter(Boolean).map(esc).join(" · ")} · ${evAcc(ev).length} list account${evAcc(ev).length>1?"s":""}</p>
+      <div class="evacc">${evAcc(ev).map(({name:n,role,people:ppl,src})=>{const acc=byName[n];return `<span class="acc-pill"><span class="tier ${tierBy[n]||"C"}">${tierBy[n]||"–"}</span>${T(esc(n),acc,src||{p:"signals",detail:`${role} at ${ev.name}${ppl?`, ${ppl} ${ppl>1?"people":"person"} registered`:""}`,date:fmtD(ev.date)})} <span class="muted">· ${esc(role)}${ppl?` · ${ppl} ${ppl>1?"people":"person"}`:""}</span></span>`}).join("")}</div></div>
+    <p class="evact">${esc(ev.play||"")}</p></article>`}).join("")||`<p class="muted">No events with tier A accounts.</p>`;
+}
+
+/* ---------- inbound ---------- */
+let ibEmail="";
+function renderInbound(app){
+  app.innerHTML=`<div class="view">
+    <div style="display:flex;flex-direction:column;gap:6px"><h1>Inbound enrichment</h1>
+    <p class="lede">Paste the email from a form fill, demo request or badge scan. The brief matches it to a person and an account, scores it with the same weights as Account scoring, and says where it should go. Hover any enriched value for its source.</p></div>
+    <form class="ibform" id="ibf"><input type="email" id="ibemail" placeholder="name@company.com" value="${esc(ibEmail)}" aria-label="Inbound email" required><button class="btn primary" type="submit">Enrich</button></form>
+    ${(BRIEF.inbound?.examples||[]).length?`<div class="examples"><span class="muted small">Try:</span>${(BRIEF.inbound?.examples||[]).map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div>`:""}
+    <div id="ibout"></div></div>`;
+  $("#ibf").onsubmit=e=>{e.preventDefault();ibEmail=$("#ibemail").value.trim();drawInbound()};
+  app.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{ibEmail=b.dataset.ex;$("#ibemail").value=ibEmail;drawInbound()});
+  drawInbound();
+}
+const IB_FIELDS=["Email","Name","Title","Seniority","Department","In role since","Company","Industry · size","HQ","Funding","Tech in stack","Account score","Why now","Active initiatives","Place in org","Account owner","Route to","Recommended people to reach out to"];
+const IB_STEPS=["Identify person","Match account","Score","Route","Next step"];
+function ibTable(vals,email){
+  return `<div class="panel"><div class="panel-h"><h3>Enrichment</h3>${email?`<span class="muted small">${esc(email)}</span>`:""}</div><div class="tscroll"><table class="ba"><tbody>
+    ${IB_FIELDS.map(f=>`<tr><td>${f}</td><td>${vals?vals[f]??"—":""}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+function drawInbound(){
+  const out=$("#ibout");const email=ibEmail.toLowerCase();
+  if(!email){out.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
+    <div class="flow">${IB_STEPS.map(t=>`<div class="step off"><span class="st">${t}</span><b>&nbsp;</b></div>`).join("")}</div>${ibTable(null)}</div>`;return}
+  const m=email.match(/^[^@\s]+@([^@\s]+\.[^@\s]+)$/);
+  if(!m){out.innerHTML=`<p class="note">That doesn't look like an email address. Check for a missing @ or domain.</p>${ibTable(null)}`;return}
+  const domain=m[1];const IB={people:{},freeMail:[],routing:{},...(BRIEF.inbound||{})};
+  const free=IB.freeMail.includes(domain);
+  const person=IB.people[email];const acc=byDomain[domain];
+  const rk=acc?ranked().find(x=>x.a===acc):null;
+  const isCust=acc&&acc.tags.includes("Existing customer");
+  const route=free?"Nurture · ask for a work email before routing":!acc?IB.routing.unknown:isCust?IB.routing.customer:IB.routing[rk.tier];
+  const orgHit=acc&&person&&acc.deep&&acc.deep.org?findInOrg(acc.deep.org,person.pid):null;
+  const steps=[
+    [person?"ok":"warn",person?person.name:free?"Personal email":"Not matched"],
+    [acc?"ok":free?"off":"warn",acc?acc.name:free?"Skipped":"Not in this list"],
+    [rk?"ok":"off",rk?`${rk.score.toFixed(1)} · tier ${rk.tier}`:"—"],
+    [acc||free?"ok":"warn",route.split(" · ")[0]],
+    ["ok",free?"Request work email":acc?(isCust?"Loop in CSM":"Reply today"):"Manual review"],
+  ];
+  const ps=person&&acc?{p:"person",id:person.pid,detail:`${person.title}, ${person.dept}`}:null;
+  const ov=s=>({p:"overview",detail:s});
+  const guessCo=domain.split(".")[0].replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  const nf='<span class="muted">Not found</span>';
+  const d=acc?{whyNow:[],initiatives:[],contacts:[],tech:[],fin:{},...(acc.deep||{})}:null;
+  // recommended people: buyer and champions first, never the person who wrote in
+  const order={Buyer:0,Champion:1,Influencer:2};
+  const recs=d?d.contacts.filter(c=>!person||c.pid!==person.pid).sort((x,y)=>(order[x.role]??3)-(order[y.role]??3)).slice(0,3):[];
+  const V={
+    "Email":esc(email),
+    "Name":person?T(esc(person.name),acc,ps):nf,
+    "Title":person?T(esc(person.title),acc,ps):nf,
+    "Seniority":person?T(esc(person.seniority),acc,ps):"—",
+    "Department":person?T(esc(person.dept),acc,ps):"—",
+    "In role since":person?T(esc(fmtDate(person.started+"-01",{month:"short",year:"numeric"})),acc,{...ps,detail:"Role start date"}):"—",
+    "Company":acc?T(esc(acc.name),acc,ov("Matched on email domain "+domain)):free?'<span class="muted">Personal domain</span>':esc(guessCo)+' <span class="muted">(from domain, unverified)</span>',
+    "Industry · size":acc?T(`${esc(acc.industry)} · ${fmt(acc.employees)} employees`,acc,ov("Industry and employee count")):"—",
+    "HQ":acc?T(esc(acc.hq),acc,ov("Headquarters")):"—",
+    "Funding":acc&&d.fin.lastRound?T(`${esc(d.fin.lastRound)} · ${money(d.fin.lastAmount)}`,acc,{p:"signals",detail:"Most recent funding round",date:fmtD(d.fin.lastDate)}):"—",
+    "Tech in stack":acc&&d.tech.length?d.tech.map(t=>{const n=typeof t==="string"?t:t.name;return T(`<span class="tag">${esc(n)}</span>`,acc,{p:"techs",detail:`${n} mentioned in job posts`,...(t.src||{})})}).join(""):"—",
+    "Account score":rk?`<span class="tier ${rk.tier}">${rk.tier}</span> ${T(`<span class="num">${rk.score.toFixed(1)}</span>`,acc,ov("Weighted from tech, industry, size, team, hiring, signals and projects"))} · rank ${rk.rank} of ${ACCOUNTS.length}`:"—",
+    "Why now":acc&&d.whyNow[0]?T(esc(d.whyNow[0].t),acc,d.whyNow[0].src):"—",
+    "Active initiatives":acc&&d.initiatives.length?`<ul class="iblist">${d.initiatives.map(i=>`<li>${T(esc(i.name),acc,i.src)} <span class="stage ${slugify(i.stage)}">${esc(i.stage)}</span>${i.owner?`<div class="muted small">Owner ${P(acc,i.owner)} · ${esc(i.owner.title||"")}</div>`:""}</li>`).join("")}</ul>`:"—",
+    "Place in org":orgHit&&orgHit.parent?`Reports to ${T(esc(orgHit.parent.name),acc,{p:"person",id:orgHit.parent.pid,detail:orgHit.parent.title})} (${esc(orgHit.parent.title)})${orgHit.node.role?` · ${esc(orgHit.node.role)}`:""}`:"—",
+    "Account owner":acc?esc(acc.owner):"Unassigned",
+    "Route to":`<b style="font-weight:500">${esc(route)}</b>`,
+    "Recommended people to reach out to":recs.length?`<ul class="iblist">${recs.map(c=>`<li><b style="font-weight:500">${P(acc,c)}</b> · ${esc(c.title)}${c.role?` <span class="tag">${esc(c.role)}</span>`:""}<div class="muted small">${esc(c.initiative?`Owns or runs: ${c.initiative}`:c.team||"")}</div></li>`).join("")}</ul>`:'<span class="muted">Match the account first</span>',
+  };
+  out.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">
+    <div class="flow">${steps.map(([s,v],i)=>`<div class="step ${s}"><span class="st">${s==="ok"?"✓":s==="warn"?"!":"–"} ${IB_STEPS[i]}</span><b>${esc(v)}</b></div>`).join("")}</div>
+    ${ibTable(V,email)}
+    ${acc&&!free?`<div class="block"><h3>Suggested reply</h3><div class="reply">${esc(replyFor(person,acc,isCust))}</div><div><button class="btn sm" id="copyReply">Copy reply</button></div></div>`:""}
+    ${!acc&&!free?`<p class="note">${esc(domain)} isn't in this brief's data. Ask your agent to \"enrich ${esc(email)}\" with the sumble-account-brief skill and it will add the person and account here.</p>`:""}
+    ${acc&&!isCust?`<div><button class="btn" data-open-deep="${esc(acc.name)}">Open ${esc(acc.name)} deep dive</button></div>`:""}
+  </div>`;
+  const cb=$("#copyReply");if(cb)cb.onclick=()=>{const t=$(".reply").textContent;navigator.clipboard.writeText(t).then(()=>cb.textContent="Copied",()=>{const s=getSelection(),r=document.createRange();r.selectNodeContents($(".reply"));s.removeAllRanges();s.addRange(r);cb.textContent="Selected, press Copy"})};
+  const od=out.querySelector("[data-open-deep]");if(od)od.onclick=()=>{ddSel=od.dataset.openDeep;ddSub="org";if(!topTen().some(x=>x.a.name===ddSel)){ddSel=null}go("deep-dives")};
+}
+function findInOrg(root,pid){let hit=null;(function walk(n,p){if(!hit&&n.pid===pid)hit={node:n,parent:p};(n.children||[]).forEach(c=>walk(c,n))})(root,null);return hit}
+function replyFor(p,a,cust){
+  const first=p?p.name.split(" ")[0]:"there";
+  if(cust)return `Hi ${first},\n\nThanks for reaching out. ${a.name} already works with us, so I've looped in your account team to pick this up today.\n\nBest,`;
+  const wn=a.deep&&a.deep.whyNow&&a.deep.whyNow[0]?a.deep.whyNow[0].t+" ":"";
+  return `Hi ${first},\n\nThanks for reaching out. ${wn}That's usually when teams like yours look at this.\n\nAre you free for 20 minutes this week? I'll bring a short view of how ${a.industry.toLowerCase()} teams at your size set this up.\n\nBest,`;
+}
+
+/* ---------- boot ---------- */
+const soloSumble=/^sumble$/i.test((BRIEF.customer||"").trim());
+$("#custName").textContent=BRIEF.customer;
+if(soloSumble){$("#custName").hidden=true;document.querySelector(".brand .x").hidden=true}
+document.title=soloSumble?"Sumble":"Sumble × "+BRIEF.customer;
+$("#preparedFor").textContent=BRIEF.preparedFor+" · "+fmtDate(BRIEF.date);
+$("#exampleChip").hidden=!BRIEF.example;
+go(location.hash.slice(1)||"home");
+</script>

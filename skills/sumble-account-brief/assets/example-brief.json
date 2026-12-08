@@ -1,0 +1,800 @@
+{
+ "customer": "Company",
+ "preparedFor": "Prepared for: rep name",
+ "date": "2026-12-07",
+ "example": true,
+ "scoring": {
+  "tiers": {
+   "A": 77,
+   "B": 62
+  },
+  "categories": [
+   {
+    "key": "icp",
+    "label": "ICP fit",
+    "weight": 55,
+    "signals": [
+     {
+      "key": "tech",
+      "page": "techs",
+      "label": "Tech stack fit",
+      "weight": 40,
+      "desc": "Uses the technologies the ICP calls for"
+     },
+     {
+      "key": "industry",
+      "page": "overview",
+      "label": "Industry match",
+      "weight": 20,
+      "desc": "Industry is in the ICP list"
+     },
+     {
+      "key": "size",
+      "page": "overview",
+      "label": "Company size",
+      "weight": 15,
+      "desc": "Employee count in the sweet spot"
+     },
+     {
+      "key": "team",
+      "page": "teams",
+      "label": "Buying team exists",
+      "weight": 25,
+      "desc": "Has a named team the product sells into"
+     }
+    ]
+   },
+   {
+    "key": "timing",
+    "label": "Timing (Sumble score)",
+    "weight": 45,
+    "signals": [
+     {
+      "key": "hiring",
+      "page": "jobs",
+      "label": "Hiring velocity",
+      "weight": 35,
+      "desc": "Relevant job posts in the last 90 days vs. baseline"
+     },
+     {
+      "key": "signals",
+      "page": "signals",
+      "label": "Recent signals",
+      "weight": 35,
+      "desc": "Exec hires, funding, migrations in the last 90 days"
+     },
+     {
+      "key": "projects",
+      "page": "jobs",
+      "label": "Active projects",
+      "weight": 30,
+      "desc": "Projects named in job descriptions"
+     }
+    ]
+   }
+  ],
+  "attributes": [
+   {
+    "tag": "Existing customer",
+    "amt": -60
+   },
+   {
+    "tag": "Competitor installed",
+    "amt": 15
+   }
+  ]
+ },
+ "accounts": [
+  {
+   "name": "Northpeak Bank",
+   "domain": "northpeakbank.example",
+   "industry": "Banking",
+   "employees": 14200,
+   "hq": "Charlotte, NC",
+   "owner": "Avery Lin",
+   "tags": [
+    "Competitor installed",
+    "New exec hire"
+   ],
+   "raw": {
+    "tech": 92,
+    "industry": 95,
+    "size": 80,
+    "team": 90,
+    "hiring": 84,
+    "signals": 88,
+    "projects": 76
+   }
+  },
+  {
+   "name": "Halcyon Freight",
+   "domain": "halcyonfreight.example",
+   "industry": "Logistics",
+   "employees": 6100,
+   "hq": "Memphis, TN",
+   "owner": "Avery Lin",
+   "tags": [
+    "Recent funding"
+   ],
+   "raw": {
+    "tech": 85,
+    "industry": 80,
+    "size": 90,
+    "team": 75,
+    "hiring": 91,
+    "signals": 82,
+    "projects": 70
+   }
+  },
+  {
+   "name": "Brightwater Health",
+   "domain": "brightwaterhealth.example",
+   "industry": "Healthcare",
+   "employees": 22800,
+   "hq": "Minneapolis, MN",
+   "owner": "Jordan Mae",
+   "tags": [
+    "New exec hire"
+   ],
+   "raw": {
+    "tech": 78,
+    "industry": 90,
+    "size": 70,
+    "team": 88,
+    "hiring": 72,
+    "signals": 90,
+    "projects": 84
+   }
+  },
+  {
+   "name": "Vantor Robotics",
+   "domain": "vantorrobotics.example",
+   "industry": "Manufacturing",
+   "employees": 3400,
+   "hq": "Pittsburgh, PA",
+   "owner": "Jordan Mae",
+   "tags": [
+    "Recent funding",
+    "Competitor installed"
+   ],
+   "raw": {
+    "tech": 88,
+    "industry": 70,
+    "size": 85,
+    "team": 80,
+    "hiring": 95,
+    "signals": 78,
+    "projects": 88
+   }
+  },
+  {
+   "name": "Lumen Grid Energy",
+   "domain": "lumengrid.example",
+   "industry": "Energy",
+   "employees": 9800,
+   "hq": "Houston, TX",
+   "owner": "Sam Ortiz",
+   "tags": [],
+   "raw": {
+    "tech": 80,
+    "industry": 85,
+    "size": 85,
+    "team": 72,
+    "hiring": 68,
+    "signals": 60,
+    "projects": 82
+   }
+  },
+  {
+   "name": "Corvid Insurance",
+   "domain": "corvidins.example",
+   "industry": "Insurance",
+   "employees": 11900,
+   "hq": "Hartford, CT",
+   "owner": "Sam Ortiz",
+   "tags": [
+    "Competitor installed"
+   ],
+   "raw": {
+    "tech": 90,
+    "industry": 90,
+    "size": 80,
+    "team": 85,
+    "hiring": 58,
+    "signals": 64,
+    "projects": 70
+   }
+  },
+  {
+   "name": "Ardent Pharma",
+   "domain": "ardentpharma.example",
+   "industry": "Life sciences",
+   "employees": 17500,
+   "hq": "Cambridge, MA",
+   "owner": "Avery Lin",
+   "tags": [
+    "New exec hire"
+   ],
+   "raw": {
+    "tech": 70,
+    "industry": 80,
+    "size": 75,
+    "team": 78,
+    "hiring": 80,
+    "signals": 86,
+    "projects": 74
+   }
+  },
+  {
+   "name": "Meridian Logistics",
+   "domain": "meridianlog.example",
+   "industry": "Logistics",
+   "employees": 4800,
+   "hq": "Columbus, OH",
+   "owner": "Jordan Mae",
+   "tags": [],
+   "raw": {
+    "tech": 76,
+    "industry": 80,
+    "size": 90,
+    "team": 70,
+    "hiring": 74,
+    "signals": 62,
+    "projects": 66
+   }
+  },
+  {
+   "name": "Bluefin Payments",
+   "domain": "bluefinpay.example",
+   "industry": "Fintech",
+   "employees": 2600,
+   "hq": "New York, NY",
+   "owner": "Sam Ortiz",
+   "tags": [
+    "Recent funding"
+   ],
+   "raw": {
+    "tech": 94,
+    "industry": 85,
+    "size": 70,
+    "team": 82,
+    "hiring": 88,
+    "signals": 70,
+    "projects": 60
+   }
+  },
+  {
+   "name": "Silverline Telecom",
+   "domain": "silverlinetel.example",
+   "industry": "Telecom",
+   "employees": 31000,
+   "hq": "Dallas, TX",
+   "owner": "Avery Lin",
+   "tags": [
+    "Existing customer"
+   ],
+   "raw": {
+    "tech": 86,
+    "industry": 75,
+    "size": 60,
+    "team": 90,
+    "hiring": 76,
+    "signals": 72,
+    "projects": 80
+   }
+  },
+  {
+   "name": "Kestrel Aerospace",
+   "domain": "kestrelaero.example",
+   "industry": "Aerospace",
+   "employees": 8700,
+   "hq": "Seattle, WA",
+   "owner": "Jordan Mae",
+   "tags": [
+    "New exec hire"
+   ],
+   "raw": {
+    "tech": 68,
+    "industry": 70,
+    "size": 85,
+    "team": 66,
+    "hiring": 70,
+    "signals": 84,
+    "projects": 78
+   }
+  },
+  {
+   "name": "Atlas Mutual",
+   "domain": "atlasmutual.example",
+   "industry": "Insurance",
+   "employees": 7300,
+   "hq": "Des Moines, IA",
+   "owner": "Sam Ortiz",
+   "tags": [],
+   "raw": {
+    "tech": 72,
+    "industry": 90,
+    "size": 85,
+    "team": 70,
+    "hiring": 52,
+    "signals": 48,
+    "projects": 58
+   }
+  },
+  {
+   "name": "Orchard Systems",
+   "domain": "orchardsys.example",
+   "industry": "Software",
+   "employees": 1900,
+   "hq": "Austin, TX",
+   "owner": "Avery Lin",
+   "tags": [
+    "Competitor installed"
+   ],
+   "raw": {
+    "tech": 90,
+    "industry": 75,
+    "size": 60,
+    "team": 76,
+    "hiring": 66,
+    "signals": 50,
+    "projects": 62
+   }
+  },
+  {
+   "name": "Copperleaf Media",
+   "domain": "copperleaf.example",
+   "industry": "Media",
+   "employees": 5200,
+   "hq": "Los Angeles, CA",
+   "owner": "Jordan Mae",
+   "tags": [],
+   "raw": {
+    "tech": 64,
+    "industry": 55,
+    "size": 85,
+    "team": 60,
+    "hiring": 60,
+    "signals": 58,
+    "projects": 52
+   }
+  },
+  {
+   "name": "Tidewell Foods",
+   "domain": "tidewellfoods.example",
+   "industry": "Consumer goods",
+   "employees": 12600,
+   "hq": "Chicago, IL",
+   "owner": "Sam Ortiz",
+   "tags": [
+    "New exec hire"
+   ],
+   "raw": {
+    "tech": 58,
+    "industry": 60,
+    "size": 80,
+    "team": 55,
+    "hiring": 56,
+    "signals": 80,
+    "projects": 64
+   }
+  },
+  {
+   "name": "Fernhill Retail",
+   "domain": "fernhill.example",
+   "industry": "Retail",
+   "employees": 26400,
+   "hq": "Bentonville, AR",
+   "owner": "Avery Lin",
+   "tags": [],
+   "raw": {
+    "tech": 66,
+    "industry": 65,
+    "size": 65,
+    "team": 62,
+    "hiring": 50,
+    "signals": 44,
+    "projects": 56
+   }
+  },
+  {
+   "name": "Solace Hospitals",
+   "domain": "solacehospitals.example",
+   "industry": "Healthcare",
+   "employees": 19800,
+   "hq": "Nashville, TN",
+   "owner": "Jordan Mae",
+   "tags": [
+    "Existing customer"
+   ],
+   "raw": {
+    "tech": 74,
+    "industry": 90,
+    "size": 70,
+    "team": 80,
+    "hiring": 62,
+    "signals": 56,
+    "projects": 60
+   }
+  },
+  {
+   "name": "Quarry Analytics",
+   "domain": "quarryanalytics.example",
+   "industry": "Software",
+   "employees": 900,
+   "hq": "Denver, CO",
+   "owner": "Sam Ortiz",
+   "tags": [
+    "Recent funding"
+   ],
+   "raw": {
+    "tech": 84,
+    "industry": 75,
+    "size": 40,
+    "team": 58,
+    "hiring": 78,
+    "signals": 66,
+    "projects": 44
+   }
+  },
+  {
+   "name": "Juniper Mobility",
+   "domain": "junipermobility.example",
+   "industry": "Automotive",
+   "employees": 15200,
+   "hq": "Detroit, MI",
+   "owner": "Avery Lin",
+   "tags": [],
+   "raw": {
+    "tech": 60,
+    "industry": 65,
+    "size": 80,
+    "team": 52,
+    "hiring": 64,
+    "signals": 52,
+    "projects": 70
+   }
+  },
+  {
+   "name": "Granite Works",
+   "domain": "graniteworks.example",
+   "industry": "Construction",
+   "employees": 4100,
+   "hq": "Phoenix, AZ",
+   "owner": "Jordan Mae",
+   "tags": [],
+   "raw": {
+    "tech": 42,
+    "industry": 45,
+    "size": 90,
+    "team": 40,
+    "hiring": 48,
+    "signals": 36,
+    "projects": 34
+   }
+  },
+  {
+   "name": "Redwood Capital",
+   "domain": "redwoodcap.example",
+   "industry": "Asset management",
+   "employees": 2300,
+   "hq": "Boston, MA",
+   "owner": "Sam Ortiz",
+   "tags": [
+    "Competitor installed"
+   ],
+   "raw": {
+    "tech": 80,
+    "industry": 85,
+    "size": 70,
+    "team": 64,
+    "hiring": 40,
+    "signals": 38,
+    "projects": 42
+   }
+  },
+  {
+   "name": "Starling Games",
+   "domain": "starlinggames.example",
+   "industry": "Gaming",
+   "employees": 1400,
+   "hq": "Irvine, CA",
+   "owner": "Avery Lin",
+   "tags": [],
+   "raw": {
+    "tech": 70,
+    "industry": 40,
+    "size": 55,
+    "team": 50,
+    "hiring": 58,
+    "signals": 46,
+    "projects": 40
+   }
+  },
+  {
+   "name": "Pinecrest University",
+   "domain": "pinecrest.example",
+   "industry": "Education",
+   "employees": 9600,
+   "hq": "Ann Arbor, MI",
+   "owner": "Jordan Mae",
+   "tags": [],
+   "raw": {
+    "tech": 48,
+    "industry": 35,
+    "size": 85,
+    "team": 44,
+    "hiring": 30,
+    "signals": 28,
+    "projects": 36
+   }
+  },
+  {
+   "name": "Cobalt Manufacturing",
+   "domain": "cobaltmfg.example",
+   "industry": "Manufacturing",
+   "employees": 11100,
+   "hq": "Milwaukee, WI",
+   "owner": "Sam Ortiz",
+   "tags": [
+    "Existing customer"
+   ],
+   "raw": {
+    "tech": 62,
+    "industry": 70,
+    "size": 80,
+    "team": 58,
+    "hiring": 44,
+    "signals": 40,
+    "projects": 50
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "3318402",
+   "name": "Data Platform Summit",
+   "date": "2027-01-21",
+   "city": "San Francisco, CA",
+   "type": "Conference",
+   "accounts": [
+    {
+     "name": "Northpeak Bank",
+     "role": "Speaker",
+     "people": 3
+    },
+    {
+     "name": "Bluefin Payments",
+     "role": "Sponsor",
+     "people": 6
+    },
+    {
+     "name": "Orchard Systems",
+     "role": "Attendees",
+     "people": 4
+    },
+    {
+     "name": "Quarry Analytics",
+     "role": "Attendees",
+     "people": 2
+    }
+   ],
+   "play": "Book a meeting around Northpeak's talk; Bluefin's booth team is the platform group."
+  },
+  {
+   "id": "3318977",
+   "name": "FinServ Cloud Forum",
+   "date": "2027-02-09",
+   "city": "New York, NY",
+   "type": "Industry forum",
+   "accounts": [
+    {
+     "name": "Northpeak Bank",
+     "role": "Attendees",
+     "people": 5
+    },
+    {
+     "name": "Corvid Insurance",
+     "role": "Speaker",
+     "people": 2
+    },
+    {
+     "name": "Atlas Mutual",
+     "role": "Attendees",
+     "people": 3
+    },
+    {
+     "name": "Redwood Capital",
+     "role": "Attendees",
+     "people": 2
+    }
+   ],
+   "play": "Host a small dinner for the four financial-services accounts."
+  },
+  {
+   "id": "3320415",
+   "name": "Healthcare Data Exchange",
+   "date": "2027-03-03",
+   "city": "Nashville, TN",
+   "type": "Conference",
+   "accounts": [
+    {
+     "name": "Brightwater Health",
+     "role": "Sponsor",
+     "people": 4
+    },
+    {
+     "name": "Solace Hospitals",
+     "role": "Attendees",
+     "people": 6
+    },
+    {
+     "name": "Ardent Pharma",
+     "role": "Attendees",
+     "people": 2
+    }
+   ],
+   "play": "Solace is a customer: ask for a reference intro to Brightwater on site."
+  },
+  {
+   "id": "3321106",
+   "name": "Supply Chain Tech Week",
+   "date": "2027-03-17",
+   "city": "Chicago, IL",
+   "type": "Trade show",
+   "accounts": [
+    {
+     "name": "Halcyon Freight",
+     "role": "Speaker",
+     "people": 2
+    },
+    {
+     "name": "Meridian Logistics",
+     "role": "Attendees",
+     "people": 5
+    },
+    {
+     "name": "Tidewell Foods",
+     "role": "Attendees",
+     "people": 3
+    }
+   ],
+   "play": "Halcyon's VP Data is on a panel; request 15 minutes after the session."
+  },
+  {
+   "id": "3322840",
+   "name": "Industrial AI Conference",
+   "date": "2027-04-06",
+   "city": "Pittsburgh, PA",
+   "type": "Conference",
+   "accounts": [
+    {
+     "name": "Vantor Robotics",
+     "role": "Sponsor",
+     "people": 7
+    },
+    {
+     "name": "Kestrel Aerospace",
+     "role": "Attendees",
+     "people": 3
+    },
+    {
+     "name": "Cobalt Manufacturing",
+     "role": "Attendees",
+     "people": 2
+    },
+    {
+     "name": "Juniper Mobility",
+     "role": "Attendees",
+     "people": 4
+    }
+   ],
+   "play": "Vantor is hiring 9 platform engineers; lead with the build-vs-buy angle."
+  },
+  {
+   "id": "3323519",
+   "name": "Energy Analytics Roundtable",
+   "date": "2027-04-22",
+   "city": "Houston, TX",
+   "type": "Roundtable",
+   "accounts": [
+    {
+     "name": "Lumen Grid Energy",
+     "role": "Speaker",
+     "people": 1
+    }
+   ],
+   "play": "Small format. Ask Lumen's speaker for a follow-up call the week after."
+  }
+ ],
+ "inbound": {
+  "people": {
+   "dana.reyes@northpeakbank.example": {
+    "name": "Dana Reyes",
+    "pid": "71204",
+    "title": "VP, Data & Analytics",
+    "dept": "Data & Analytics",
+    "seniority": "VP",
+    "started": "2026-08"
+   },
+   "m.cho@halcyonfreight.example": {
+    "name": "Min Cho",
+    "pid": "71388",
+    "title": "Senior Data Engineer",
+    "dept": "Engineering",
+    "seniority": "IC",
+    "started": "2023-02"
+   },
+   "priya.nair@silverlinetel.example": {
+    "name": "Priya Nair",
+    "pid": "71452",
+    "title": "Director, Analytics Engineering",
+    "dept": "Data & Analytics",
+    "seniority": "Director",
+    "started": "2024-05"
+   }
+  },
+  "examples": [
+   "dana.reyes@northpeakbank.example",
+   "m.cho@halcyonfreight.example",
+   "priya.nair@silverlinetel.example",
+   "ops@kestrelaero.example",
+   "jordan.k@gmail.com",
+   "alex@unlistedco.com"
+  ],
+  "freeMail": [
+   "gmail.com",
+   "yahoo.com",
+   "outlook.com",
+   "hotmail.com",
+   "icloud.com",
+   "aol.com",
+   "proton.me",
+   "protonmail.com"
+  ],
+  "routing": {
+   "A": "Owner AE · call within 1 business hour",
+   "B": "SDR · personalized sequence, same day",
+   "C": "Nurture · marketing track, re-score in 30 days",
+   "customer": "CSM · expansion conversation, loop in AE",
+   "unknown": "SDR triage · enrich and score manually"
+  }
+ },
+ "icp": {
+  "summary": "Mid-market and enterprise companies running a modern data stack, hiring data and platform engineers, with an active migration or AI project.",
+  "source": "Example ICP",
+  "editUrl": "https://sumble.com/account/alert-prompts",
+  "groups": [
+   {
+    "label": "Competitors",
+    "items": [
+     "Legacy Warehouse Co",
+     "Old ETL Suite"
+    ]
+   },
+   {
+    "label": "Complementary tech",
+    "items": [
+     "Snowflake",
+     "dbt",
+     "Airflow"
+    ]
+   },
+   {
+    "label": "Buyer personas",
+    "items": [
+     "Data Engineer",
+     "Head of Data",
+     "Platform Engineer"
+    ]
+   },
+   {
+    "label": "Projects",
+    "items": [
+     "Cloud migration",
+     "Generative AI"
+    ]
+   }
+  ]
+ }
+}

@@ -27,6 +27,7 @@ import argparse
 import csv
 import datetime as _dt
 import getpass
+import http.client
 import json
 import math
 import os
@@ -41,7 +42,10 @@ from urllib.parse import quote_plus, urlencode
 
 APP_DIR = Path(__file__).resolve().parent
 API_URL = os.environ.get("SUMBLE_API_BASE", "https://api.sumble.com/v6") + "/organizations"
-BATCH = 1000  # endpoint accepts up to 1000 orgs per call
+# The endpoint accepts up to 1000 orgs per call, but a rich config can make
+# that request time out (504). Same size as _build/fetch_data.py;
+# credits are per org, so smaller batches cost the same.
+BATCH = 100
 
 SPEC_CANDIDATES = ("account-scoring-weights.json", "account-whitespace-weights.json")
 # Base firmographics fetched for every account (penalties, concentration, display).
@@ -163,7 +167,7 @@ def post(api_key: str, body: dict, *, retries: int = 4) -> dict | None:
                 continue
             sys.stderr.write(f"[api] HTTP {e.code}: {e.read()[:300]!r}\n")
             return None
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (http.client.HTTPException, OSError) as e:
             if attempt < retries - 1:
                 time.sleep(2**attempt)
                 continue
@@ -609,6 +613,7 @@ def main() -> None:
         accounts = accounts[: args.limit]
 
     scored: list[dict] = []
+    failed: list[dict] = []
     calls = 0
     for bi in range(0, len(accounts), BATCH):
         chunk = accounts[bi : bi + BATCH]
@@ -618,17 +623,22 @@ def main() -> None:
         ]
         resp = post(api_key, {"organizations": orgs, "select": select})
         calls += 1
-        resp_orgs = (resp or {}).get("organizations") or [{} for _ in chunk]
-        for a, ro in zip(chunk, resp_orgs):
-            scored.append(build_row(a, ro, config, eff))
+        if resp is None:
+            failed.extend(chunk)
+        else:
+            resp_orgs = resp.get("organizations") or [{} for _ in chunk]
+            for a, ro in zip(chunk, resp_orgs):
+                scored.append(build_row(a, ro, config, eff))
         sys.stderr.write(
-            f"[scorer] {min(bi + BATCH, len(accounts))}/{len(accounts)} scored "
+            f"[scorer] {len(scored)}/{len(accounts)} scored "
             f"({calls} API calls)\n"
         )
 
     scored.sort(key=lambda r: r.get("score", 0), reverse=True)
     for rank, r in enumerate(scored, 1):
         r["rank"] = rank
+    # No answer from the API is not a score of 0: leave these unranked and blank.
+    scored += [{**a, "rank": "", "score": ""} for a in failed]
     fieldnames: list[str] = ["rank"]
     for r in scored:
         for k in r:
@@ -641,6 +651,11 @@ def main() -> None:
     sys.stderr.write(
         f"[scorer] wrote {len(scored)} rows to {args.out} ({calls} API calls)\n"
     )
+    if failed:
+        sys.exit(
+            f"[scorer] {len(failed)} account(s) could not be fetched and have a "
+            "blank score. Re-run with just those rows."
+        )
 
 
 if __name__ == "__main__":
